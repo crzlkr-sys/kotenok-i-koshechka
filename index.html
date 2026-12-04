@@ -1,69 +1,105 @@
 <!DOCTYPE html><html lang="ru"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>Котёнок & Кошечка 🎀</title>  <meta name="theme-color" content="#f8e8ed">
-  <meta name="description" content="Наш маленький мир для двоих">  <link rel="stylesheet" href="css/style.css">
-</head><body>  <div id="app"><h1>Котёнок & Кошечка 🎀</h1>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>Котёнок & Кошечка 🎀</title>  <meta name="theme-color" content="#f9e8ef">
+  <meta name="description" content="Наш маленький сказочный мир для двоих">  <link rel="stylesheet" href="css/style.css">
+</head><body>  <main id="app"><header class="welcome-header">
+  <div class="top-decoration">✿ ♡ ✿</div>
 
-<p>
-  Добро пожаловать в наш маленький мир.
-  Здесь всегда есть место для любви, тепла и нежности.
-</p>
+  <p class="eyebrow">НАШ МАЛЕНЬКИЙ МИР</p>
 
-<div class="house">
-  <img
-    src="images/02_spring_cottage.png"
-    alt="Наш уютный весенний домик">
-</div>
+  <h1>Котёнок & Кошечка</h1>
 
-<h2 class="choose-title">
-  Кто сегодня пришёл домой?
-</h2>
+  <p class="welcome-text">
+    Место, где всегда есть любовь,
+    тепло и немного волшебства.
+  </p>
+</header>
 
-<div class="characters">
+<section class="storybook">
 
-  <div class="character"
-       data-character="Котёнок"
-       onclick="selectCharacter('Котёнок')">
+  <div class="storybook-label">
+    <span>🏡</span>
+    Наш уютный домик
+    <span>♡</span>
+  </div>
 
+  <div class="house">
     <img
-      class="character-image"
-      src="images/05_boy_kitten.png"
-      alt="Котёнок">
+      src="images/02_spring_cottage.png"
+      alt="Наш весенний сказочный домик">
+  </div>
 
-    <h2>Котёнок</h2>
-    <p>Маленький хозяин домика</p>
+  <div class="garden-decoration">
+    ✿　🌷　♡　🌸　✿
+  </div>
+
+</section>
+
+<section class="character-section">
+
+  <h2>Кто сегодня дома?</h2>
+
+  <p class="section-description">
+    Выбери своего маленького жителя
+  </p>
+
+  <div class="characters">
+
+    <button
+      class="character"
+      data-character="Котёнок"
+      onclick="selectCharacter('Котёнок')">
+
+      <img
+        src="images/05_boy_kitten.png"
+        alt="Котёнок">
+
+      <span class="character-name">Котёнок</span>
+
+      <span class="character-description">
+        Маленький хозяин домика
+      </span>
+
+    </button>
+
+    <button
+      class="character"
+      data-character="Кошечка"
+      onclick="selectCharacter('Кошечка')">
+
+      <img
+        src="images/06_girl_kitten.png"
+        alt="Кошечка">
+
+      <span class="character-name">Кошечка</span>
+
+      <span class="character-description">
+        Самая нежная жительница
+      </span>
+
+    </button>
 
   </div>
 
-  <div class="character"
-       data-character="Кошечка"
-       onclick="selectCharacter('Кошечка')">
+  <p id="welcome-message" class="welcome-message">
+    Мы тебя уже заждались ♡
+  </p>
 
-    <img
-      class="character-image"
-      src="images/06_girl_kitten.png"
-      alt="Кошечка">
+  <button
+    id="enter-button"
+    class="enter-button"
+    onclick="enterHome()"
+    disabled>
 
-    <h2>Кошечка</h2>
-    <p>Самая нежная жительница</p>
+    ♡ Войти в наш домик ♡
 
-  </div>
+  </button>
 
-</div>
+</section>
 
-<p id="welcome-message" class="welcome-message">
-  Выбери своего персонажа 💗
-</p>
+<footer class="page-footer">
+  Сделано с любовью для двоих ♡
+</footer>
 
-<button id="enter-button"
-        onclick="enterHome()"
-        disabled>
-  Войти в наш домик 🏡
-</button>
-
-<div class="decoration">
-  💗 🐾 💗
-</div>
-
-  </div>  <script src="js/script.js"></script></body>
+  </main>  <script src="js/script.js"></script></body>
 </html>
