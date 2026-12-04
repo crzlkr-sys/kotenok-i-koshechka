@@ -9,11 +9,13 @@
   Здесь всегда есть место для любви, тепла и нежности.
 </p>
 
-<div class="decoration">
-  🌷 🏡 🌸
+<div class="house">
+  <img
+    src="images/02_spring_cottage.png"
+    alt="Наш уютный весенний домик">
 </div>
 
-<h2 style="margin-top: 30px;">
+<h2 class="choose-title">
   Кто сегодня пришёл домой?
 </h2>
 
@@ -23,7 +25,11 @@
        data-character="Котёнок"
        onclick="selectCharacter('Котёнок')">
 
-    <div class="emoji">🐱</div>
+    <img
+      class="character-image"
+      src="images/05_boy_kitten.png"
+      alt="Котёнок">
+
     <h2>Котёнок</h2>
     <p>Маленький хозяин домика</p>
 
@@ -33,7 +39,11 @@
        data-character="Кошечка"
        onclick="selectCharacter('Кошечка')">
 
-    <div class="emoji">🐈</div>
+    <img
+      class="character-image"
+      src="images/06_girl_kitten.png"
+      alt="Кошечка">
+
     <h2>Кошечка</h2>
     <p>Самая нежная жительница</p>
 
@@ -41,14 +51,13 @@
 
 </div>
 
-<p id="welcome-message" style="margin-top: 25px;">
+<p id="welcome-message" class="welcome-message">
   Выбери своего персонажа 💗
 </p>
 
 <button id="enter-button"
         onclick="enterHome()"
-        disabled
-        style="opacity: 0.5;">
+        disabled>
   Войти в наш домик 🏡
 </button>
 
@@ -57,4 +66,4 @@
 </div>
 
   </div>  <script src="js/script.js"></script></body>
-  </html>
+</html>
