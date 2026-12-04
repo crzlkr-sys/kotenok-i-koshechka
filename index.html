@@ -1,26 +1,60 @@
-<!DOCTYPE html>
-<html lang="ru">
-
-<head>
+<!DOCTYPE html><html lang="ru"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>Котёнок & Кошечка 🎀</title>  <meta name="theme-color" content="#f8e8ed">
+  <meta name="description" content="Наш маленький мир для двоих">  <link rel="stylesheet" href="css/style.css">
+</head><body>  <div id="app"><h1>Котёнок & Кошечка 🎀</h1>
 
-  <title>Котёнок & Кошечка 🎀</title>
+<p>
+  Добро пожаловать в наш маленький мир.
+  Здесь всегда есть место для любви, тепла и нежности.
+</p>
 
-  <meta name="theme-color" content="#f8e8ed">
-  <meta name="description" content="Наш маленький мир для двоих">
+<div class="decoration">
+  🌷 🏡 🌸
+</div>
 
-  <link rel="stylesheet" href="css/style.css">
-</head>
+<h2 style="margin-top: 30px;">
+  Кто сегодня пришёл домой?
+</h2>
 
-<body>
+<div class="characters">
 
-  <div id="app">
-    <h1>Котёнок & Кошечка 🎀</h1>
-    <p>Наш маленький мир начинается здесь...</p>
+  <div class="character"
+       data-character="Котёнок"
+       onclick="selectCharacter('Котёнок')">
+
+    <div class="emoji">🐱</div>
+    <h2>Котёнок</h2>
+    <p>Маленький хозяин домика</p>
+
   </div>
 
-  <script src="js/script.js"></script>
+  <div class="character"
+       data-character="Кошечка"
+       onclick="selectCharacter('Кошечка')">
 
-</body>
-</html>
+    <div class="emoji">🐈</div>
+    <h2>Кошечка</h2>
+    <p>Самая нежная жительница</p>
+
+  </div>
+
+</div>
+
+<p id="welcome-message" style="margin-top: 25px;">
+  Выбери своего персонажа 💗
+</p>
+
+<button id="enter-button"
+        onclick="enterHome()"
+        disabled
+        style="opacity: 0.5;">
+  Войти в наш домик 🏡
+</button>
+
+<div class="decoration">
+  💗 🐾 💗
+</div>
+
+  </div>  <script src="js/script.js"></script></body>
+  </html>
