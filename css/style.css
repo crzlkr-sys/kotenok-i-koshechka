@@ -1,3 +1,7 @@
+/* =================================
+ОСНОВА СКАЗОЧНОГО МИРА
+================================= */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -7,40 +11,93 @@
 body {
 min-height: 100vh;
 font-family: Georgia, serif;
-background: linear-gradient(
-160deg,
-#fff5f7,
-#f5edfa,
-#eaf5ff
-);
-color: #70566c;
-padding: 20px 14px 40px;
+color: #76566c;
+background:
+radial-gradient(ellipse at 10% 10%, #fff8f2, transparent 45%),
+radial-gradient(ellipse at 90% 30%, #f5e4f4, transparent 45%),
+linear-gradient(160deg, #fceef3, #f4edfa, #eaf4fb);
+padding: 20px 14px 35px;
+overflow-x: hidden;
 }
 
 #app {
+width: 100%;
 max-width: 760px;
 margin: 0 auto;
+}
+
+/* =================================
+ПРИВЕТСТВИЕ
+================================= */
+
+.welcome-header {
 text-align: center;
+padding: 25px 10px 20px;
+animation: appear 1s ease;
 }
 
-h1 {
-font-size: clamp(29px, 7vw, 44px);
-color: #b77c9d;
-margin: 22px 0 12px;
+.top-decoration {
+color: #d99dbb;
+font-size: 25px;
+margin-bottom: 12px;
 }
 
-p {
+.eyebrow {
+color: #bc89a7;
+font-size: 11px;
+letter-spacing: 4px;
+margin-bottom: 10px;
+}
+
+.welcome-header h1 {
+color: #b7789b;
+font-size: clamp(29px, 7vw, 43px);
+line-height: 1.25;
+text-shadow: 0 3px 8px rgba(190, 130, 165, 0.13);
+}
+
+.welcome-text {
+max-width: 390px;
+margin: 13px auto 0;
+font-size: 15px;
+line-height: 1.8;
+color: #94758d;
+}
+
+/* =================================
+СКАЗОЧНЫЙ ДОМИК
+================================= */
+
+.storybook {
+position: relative;
+padding: 13px;
+border: 2px solid rgba(255, 255, 255, 0.9);
+border-radius: 30px;
+background: rgba(255, 255, 255, 0.43);
+box-shadow:
+0 12px 35px rgba(177, 131, 167, 0.14),
+inset 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+.storybook-label {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 10px;
+padding: 12px 8px;
+margin-bottom: 12px;
+border-radius: 18px;
+background: linear-gradient(135deg, #f9dce9, #f5e6f4);
+color: #a56d90;
 font-size: 16px;
-line-height: 1.7;
+box-shadow: 0 4px 12px rgba(190, 130, 165, 0.12);
 }
 
 .house {
-width: 100%;
-margin: 25px auto 15px;
 overflow: hidden;
-border-radius: 28px;
-background: rgba(255, 255, 255, 0.6);
-box-shadow: 0 10px 30px rgba(170, 130, 160, 0.14);
+border-radius: 22px;
+background: #f9e9ee;
+box-shadow: 0 6px 20px rgba(130, 95, 125, 0.13);
 }
 
 .house img {
@@ -50,186 +107,247 @@ height: auto;
 object-fit: contain;
 }
 
-.choose-title {
-color: #a66f91;
-font-size: 23px;
-margin: 32px 0 20px;
+.garden-decoration {
+text-align: center;
+color: #d58eae;
+font-size: 22px;
+padding: 13px 0 3px;
+animation: float 3s ease-in-out infinite;
 }
 
-.characters {
-display: flex;
-justify-content: center;
-align-items: stretch;
-gap: 18px;
-flex-wrap: wrap;
+/* =================================
+ВЫБОР ПЕРСОНАЖЕЙ
+================================= */
+
+.character-section {
+text-align: center;
+padding: 32px 5px 15px;
 }
 
-.character {
-width: 220px;
-padding: 18px 14px;
-background: rgba(255, 255, 255, 0.8);
-border: 2px solid #f1dce9;
-border-radius: 25px;
-box-shadow: 0 8px 25px rgba(170, 130, 160, 0.12);
-cursor: pointer;
-transition: transform 0.2s, border-color 0.2s;
-}
-
-.character:hover {
-transform: translateY(-5px);
-}
-
-.character.selected {
-border-color: #d69abb;
-background: #fff0f7;
-transform: translateY(-4px);
-}
-
-.character-image {
-display: block;
-width: 100%;
-height: 165px;
-object-fit: contain;
-margin: 0 auto 12px;
-}
-
-.character h2 {
-color: #a66f91;
-font-size: 23px;
+.character-section h2 {
+color: #b47798;
+font-size: 26px;
 margin-bottom: 8px;
 }
 
-.character p {
+.section-description {
+color: #987b94;
 font-size: 14px;
+margin-bottom: 22px;
 }
 
-.welcome-message {
-margin-top: 25px;
-color: #a66f91;
-font-size: 17px;
-}
-
-button {
-border: none;
-border-radius: 30px;
-padding: 14px 28px;
-margin-top: 22px;
-background: #d99fbd;
-color: white;
-font-family: Georgia, serif;
-font-size: 17px;
-cursor: pointer;
-box-shadow: 0 5px 15px rgba(190, 130, 165, 0.2);
-transition: background 0.2s;
-}
-
-button:hover {
-background: #c985aa;
-}
-
-button:disabled {
-opacity: 0.5;
-cursor: not-allowed;
-}
-
-.decoration {
-margin-top: 28px;
-font-size: 23px;
-}
-
-@media (max-width: 520px) {
-body {
-padding: 12px 10px 30px;
+.characters {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 13px;
 }
 
 .character {
 width: 100%;
-max-width: 290px;
+min-width: 0;
+padding: 13px 8px 17px;
+border: 2px solid #f1dce9;
+border-radius: 24px;
+background: linear-gradient(150deg, #fffafd, #fff0f6);
+color: #795b75;
+font-family: Georgia, serif;
+cursor: pointer;
+box-shadow: 0 7px 20px rgba(174, 125, 159, 0.12);
+transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
-.character-image {
-height: 190px;
+.character:active {
+transform: scale(0.97);
+}
+
+.character.selected {
+border-color: #d18caf;
+background: linear-gradient(150deg, #fff2f8, #f8e6f5);
+box-shadow: 0 8px 25px rgba(194, 126, 164, 0.23);
+transform: translateY(-4px);
+}
+
+.character img {
+display: block;
+width: 100%;
+height: 145px;
+object-fit: contain;
+margin: 0 auto 8px;
+}
+
+.character-name {
+display: block;
+color: #a66d91;
+font-size: 20px;
+font-weight: bold;
+margin-bottom: 7px;
+}
+
+.character-description {
+display: block;
+font-size: 12px;
+line-height: 1.5;
+color: #997e96;
+}
+
+/* =================================
+ПРИВЕТСТВИЕ И КНОПКА
+================================= */
+
+.welcome-message {
+min-height: 28px;
+margin: 24px 0 12px;
+color: #ad7899;
+font-size: 16px;
+line-height: 1.5;
+}
+
+.enter-button {
+display: block;
+width: 100%;
+max-width: 340px;
+margin: 0 auto;
+padding: 17px 18px;
+border: 2px solid #f7d8e7;
+border-radius: 40px;
+background: linear-gradient(135deg, #e8a9c7, #d38db5);
+color: white;
+font-family: Georgia, serif;
+font-size: 17px;
+box-shadow: 0 7px 20px rgba(193, 124, 163, 0.25);
+cursor: pointer;
+transition: transform 0.2s, opacity 0.2s;
+}
+
+.enter-button:not(:disabled):active {
+transform: scale(0.97);
+}
+
+.enter-button:disabled {
+opacity: 0.45;
+cursor: not-allowed;
+}
+
+/* =================================
+ПОДВАЛ
+================================= */
+
+.page-footer {
+text-align: center;
+padding: 30px 10px 5px;
+color: #b18ca9;
+font-size: 13px;
+}
+
+/* =================================
+АНИМАЦИИ
+================================= */
+
+@keyframes appear {
+from {
+opacity: 0;
+transform: translateY(15px);
+}
+
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes float {
+0%, 100% {
+transform: translateY(0);
+}
+
+50% {
+transform: translateY(-5px);
+}
+}
+
+/* =================================
+МОБИЛЬНАЯ ВЕРСИЯ
+================================= */
+
+@media (max-width: 480px) {
+
+body {
+padding: 10px 10px 25px;
+}
+
+.welcome-header {
+padding-top: 20px;
+}
+
+.welcome-header h1 {
+font-size: 30px;
+}
+
+.welcome-text {
+font-size: 14px;
+}
+
+.storybook {
+padding: 9px;
+border-radius: 23px;
+}
+
+.storybook-label {
+font-size: 14px;
 }
 
 .house {
-border-radius: 20px;
-}
-}
-/* Внутренняя страница домика */
-
-.home-page {
-  padding: 10px 0 30px;
-  animation: appear 0.6s ease;
+border-radius: 17px;
 }
 
-.home-greeting {
-  color: #b77c9d;
-  font-size: 20px;
-  margin: 15px 0;
+.character-section {
+padding-top: 27px;
 }
 
-.home-house {
-  margin: 25px auto;
-  overflow: hidden;
-  border-radius: 28px;
-  box-shadow: 0 10px 30px rgba(170, 130, 160, 0.14);
+.character-section h2 {
+font-size: 23px;
 }
 
-.home-house img {
-  display: block;
-  width: 100%;
-  height: auto;
+.characters {
+gap: 9px;
 }
 
-.home-character {
-  margin: 20px auto;
+.character {
+padding: 10px 5px 14px;
+border-radius: 19px;
 }
 
-.home-character img {
-  width: 180px;
-  height: 180px;
-  object-fit: contain;
+.character img {
+height: 120px;
 }
 
-.home-page h2 {
-  color: #a66f91;
-  font-size: 23px;
-  margin: 20px 0 12px;
+.character-name {
+font-size: 18px;
 }
 
-.home-description {
-  margin: 15px 0 25px;
+.character-description {
+font-size: 11px;
 }
 
-.home-menu {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
+.enter-button {
+font-size: 16px;
+padding: 16px 10px;
+}
 }
 
-.home-menu button {
-  width: 100%;
-  max-width: 290px;
+/* Очень узкие экраны */
+@media (max-width: 340px) {
+
+.characters {
+grid-template-columns: 1fr;
 }
 
-.back-button {
-  background: #b9a5c9;
-  margin-top: 30px;
+.character {
+max-width: 250px;
+margin: 0 auto;
 }
 
-.back-button:hover {
-  background: #a48db8;
+.character img {
+height: 150px;
 }
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
   }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
