@@ -53,20 +53,9 @@ function enterHome() {
       <section class="room">
 
         <div class="room-window">
-          <div class="room-decoration">
-            <span>🪟</span>
-            <span>🌷</span>
-            <span>🕯️</span>
-          </div>
-          <div class="room-furniture">
-            🛋️　🧸　📚
-          </div>
-        </div>
-
-        <div class="room-character">
           <img
-            src="${characterImage}"
-            alt="${selectedCharacter}">
+            src="images/bedroom_spring.png"
+            alt="Наша уютная спальня">
         </div>
 
         <h2>Ты уже дома 💗</h2>
