@@ -1,63 +1,94 @@
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
-   Оформление почтового раздела
+   Независимое оформление страницы
+   Версия 2
    ========================================= */
 
-.mail-page {
-    --mail-text: #85436f;
-    --mail-heading: #a14c85;
+
+/* ===== ОСНОВНЫЕ НАСТРОЙКИ ===== */
+
+:root {
+    --mail-text: #78365f;
+    --mail-heading: #9c447f;
     --mail-border: #ead4e4;
     --mail-pink: #e879ad;
     --mail-light: #fff7fc;
+}
 
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 10px;
+*,
+*::before,
+*::after {
     box-sizing: border-box;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+.mail-body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
     background: linear-gradient(
         160deg,
         #fff8fc,
         #fceef8,
         #fff5fa
     );
-    border-radius: 25px;
     color: var(--mail-text);
     font-family: Georgia, "Times New Roman", serif;
-    text-align: center;
 }
 
-.mail-page *,
-.mail-page *::before,
-.mail-page *::after {
-    box-sizing: border-box;
+.mail-shell {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 8px;
+}
+
+.mail-page {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center;
 }
 
 .mail-page button,
 .mail-page input,
-.mail-page textarea {
+.mail-page textarea,
+.mail-return-button {
     font-family: inherit;
 }
 
-.mail-page button {
+.mail-page button,
+.mail-return-button {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
 
 .mail-page button:focus-visible,
 .mail-page input:focus-visible,
-.mail-page textarea:focus-visible {
+.mail-page textarea:focus-visible,
+.mail-return-button:focus-visible {
     outline: 2px solid #d783b6;
     outline-offset: 3px;
 }
+
+[hidden] {
+    display: none !important;
+}
+
 
 /* ===== ПИСЬМЕННЫЙ СТОЛИК ===== */
 
 .mail-banner {
     width: 100%;
     overflow: hidden;
-    border: 4px solid #f5dce9;
-    border-radius: 24px;
+    border: 3px solid #f5dce9;
+    border-radius: 21px;
 }
 
 .mail-banner img {
@@ -66,15 +97,17 @@
     height: auto;
 }
 
-/* ===== ЗАГОЛОВОК ===== */
+
+/* ===== ЗАГОЛОВОК ПОЧТЫ ===== */
 
 .mail-title {
-    margin: 12px 0 4px;
+    margin: 8px 0 0;
     color: var(--mail-heading);
-    font-size: clamp(22px, 5vw, 36px);
+    font-size: clamp(20px, 5.5vw, 36px);
     font-weight: bold;
-    line-height: 1.25;
+    line-height: 1.2;
 }
+
 
 /* ===== БАНТИК И ЛЕНТОЧКА ===== */
 
@@ -82,7 +115,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48%;
+    width: 46%;
+    height: 25px;
     margin: 0 auto;
 }
 
@@ -90,7 +124,7 @@
 .mail-ribbon::after {
     content: "";
     flex: 1;
-    height: 2px;
+    height: 1px;
     background: linear-gradient(
         90deg,
         transparent,
@@ -103,34 +137,38 @@
 }
 
 .mail-ribbon img {
-    width: 42px;
+    display: block;
+    width: 70px;
     height: 32px;
     object-fit: contain;
 }
+
 
 /* ===== РОМАНТИЧЕСКАЯ ПОДПИСЬ ===== */
 
 .mail-intro {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 6px 8px 20px;
+    justify-content: center;
+    gap: 5px;
+    margin: 4px 0 15px;
 }
 
 .mail-intro p {
     flex: 1;
     margin: 0;
-    font-size: clamp(14px, 3.5vw, 21px);
+    color: var(--mail-text);
+    font-size: clamp(13px, 3.5vw, 22px);
     font-style: italic;
-    line-height: 1.5;
+    line-height: 1.45;
 }
 
 .mail-decor-paw {
-    width: 32px;
-    height: 32px;
+    display: block;
+    width: 35px;
+    height: 35px;
     object-fit: contain;
-    opacity: 0.65;
+    opacity: 0.75;
     flex-shrink: 0;
 }
 
@@ -142,14 +180,15 @@
     transform: rotate(20deg);
 }
 
-/* ===== НАВИГАЦИЯ ПОЧТЫ ===== */
+
+/* ===== ПОЧТОВЫЕ ВКЛАДКИ ===== */
 
 .mail-navigation {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
-    margin: 15px 0;
+    gap: 7px;
+    margin: 10px 0;
 }
 
 .mail-tab {
@@ -157,18 +196,24 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    flex: 0 1 calc((100% - 20px) / 3);
+    gap: 5px;
+    flex: 0 0 calc((100% - 14px) / 3);
     min-width: 0;
-    min-height: 60px;
-    padding: 10px 6px;
+    min-height: 46px;
+    margin: 0;
+    padding: 7px 4px;
     border: 1px solid var(--mail-border);
-    border-radius: 20px;
+    border-radius: 15px;
     background: #fff8fc;
     color: var(--mail-text);
-    font-size: clamp(13px, 3vw, 19px);
-    line-height: 1.2;
-    box-shadow: 0 3px 7px #b978a112;
+    font-size: clamp(11px, 3.05vw, 18px);
+    line-height: 1.15;
+    box-shadow: 0 3px 6px #b978a112;
+}
+
+.mail-tab > span:not(.mail-tab-icon):not(.mail-badge) {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .mail-tab:nth-child(4),
@@ -183,44 +228,43 @@
         #efb4df
     );
     border-color: #e4a5d2;
-    box-shadow: 0 0 0 4px #ffffff90;
+    box-shadow: 0 0 0 3px #ffffff90;
 }
 
 .mail-tab-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 27px;
+    width: 19px;
+    height: 22px;
     flex-shrink: 0;
-    font-size: 25px;
     color: var(--mail-heading);
 }
 
 .mail-tab-icon svg {
+    display: block;
     width: 100%;
     height: 100%;
 }
+
 
 /* ===== СЧЁТЧИК НЕПРОЧИТАННЫХ ===== */
 
 .mail-badge {
     position: absolute;
     top: -5px;
-    right: 7px;
-    min-width: 23px;
-    height: 23px;
-    padding: 2px 6px;
-    border-radius: 50px;
+    right: 4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 2px 5px;
+    border-radius: 30px;
     background: #ed6b9c;
     color: white;
-    font-size: 14px;
-    line-height: 19px;
+    font-size: 12px;
+    line-height: 16px;
     text-align: center;
 }
 
-.mail-badge[hidden] {
-    display: none;
-}
 
 /* ===== РАЗДЕЛИТЕЛЬ С ЛАПКОЙ ===== */
 
@@ -228,16 +272,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48%;
-    gap: 9px;
-    margin: 18px auto;
+    width: 45%;
+    gap: 5px;
+    height: 24px;
+    margin: 7px auto;
 }
 
 .mail-divider::before,
 .mail-divider::after {
     content: "";
     flex: 1;
-    height: 2px;
+    height: 1px;
     background: linear-gradient(
         90deg,
         transparent,
@@ -250,90 +295,98 @@
 }
 
 .mail-divider img {
-    width: 24px;
-    height: 24px;
+    display: block;
+    width: 32px;
+    height: 32px;
     object-fit: contain;
-    opacity: 0.7;
+    opacity: 0.8;
 }
+
 
 /* ===== ОСНОВНЫЕ ПАНЕЛИ ===== */
 
 .mail-panel {
-    margin: 12px 0;
-    padding: 13px;
-    background: #fff8fc85;
+    width: 100%;
+    margin: 8px 0;
+    padding: 9px;
+    background: #fff8fc65;
     border: 1px solid var(--mail-border);
-    border-radius: 23px;
-    box-shadow: 0 3px 12px #b978a109;
+    border-radius: 19px;
 }
 
 .mail-panel-title {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin: 0 0 14px;
+    gap: 7px;
+    margin: 0 0 9px;
     color: var(--mail-heading);
-    font-size: clamp(20px, 4.5vw, 28px);
+    font-size: clamp(18px, 4.7vw, 28px);
+    line-height: 1.25;
     text-align: left;
 }
 
 .mail-panel-title svg {
-    width: 30px;
-    height: 30px;
+    display: block;
+    width: 25px;
+    height: 25px;
     flex-shrink: 0;
 }
+
 
 /* ===== РЕДАКТОР ПИСЬМА ===== */
 
 .mail-editor {
-    padding: 10px;
+    padding: 7px;
     border: 1px solid var(--mail-border);
-    border-radius: 20px;
-    background: #ffffff30;
+    border-radius: 16px;
+    background: #ffffff25;
 }
 
 .mail-addresses {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 8px;
 }
 
 .mail-address {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 4px;
     min-width: 0;
-    font-size: 16px;
+    font-size: clamp(11px, 3.1vw, 17px);
 }
 
-.mail-address label {
+.mail-address > span:first-child {
     flex-shrink: 0;
 }
 
 .mail-address-value {
     flex: 1;
     min-width: 0;
-    padding: 9px 5px;
-    background: #fff9fd;
+    padding: 7px 3px;
     border: 1px solid var(--mail-border);
-    border-radius: 12px;
-    font-size: 15px;
+    border-radius: 10px;
+    background: #fff9fd;
+    color: var(--mail-text);
+    font-size: clamp(11px, 3.1vw, 17px);
     font-weight: bold;
     text-align: center;
+    white-space: nowrap;
 }
 
 .mail-input,
 .mail-textarea {
     display: block;
     width: 100%;
+    min-width: 0;
     margin: 0;
-    padding: 10px 12px;
+    padding: 8px 10px;
     border: 1px solid #e6d2e0;
-    border-radius: 12px;
+    border-radius: 10px;
     background: #fffafd;
     color: var(--mail-text);
-    font-family: inherit;
+    font-family: Arial, sans-serif;
     font-size: 16px;
     outline: none;
 }
@@ -346,38 +399,39 @@
 .mail-input:focus,
 .mail-textarea:focus {
     border-color: #d78cbf;
-    box-shadow: 0 0 0 3px #f4d5e940;
+    box-shadow: 0 0 0 2px #f4d5e940;
 }
 
 .mail-textarea-wrap {
     position: relative;
-    margin-top: 10px;
+    margin-top: 7px;
 }
 
 .mail-textarea {
-    min-height: 170px;
-    padding-bottom: 45px;
+    min-height: 125px;
+    padding-bottom: 35px;
     resize: vertical;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
 .mail-textarea-paw {
     position: absolute;
-    right: 13px;
-    bottom: 12px;
-    width: 32px;
-    height: 32px;
+    right: 7px;
+    bottom: 7px;
+    width: 39px;
+    height: 39px;
     object-fit: contain;
-    opacity: 0.45;
+    opacity: 0.55;
     pointer-events: none;
 }
 
-/* ===== ОФОРМЛЕНИЕ ПИСЬМА ===== */
+
+/* ===== ВЫБОР КОНВЕРТА ===== */
 
 .mail-envelope-title {
-    margin: 15px 0 10px;
+    margin: 9px 0 7px;
     color: var(--mail-heading);
-    font-size: clamp(18px, 4vw, 24px);
+    font-size: clamp(16px, 4vw, 24px);
     font-weight: bold;
     text-align: left;
 }
@@ -385,20 +439,24 @@
 .mail-envelopes {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
+    gap: 6px;
 }
 
 .mail-envelope {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
     min-width: 0;
-    padding: 6px;
-    aspect-ratio: 1.35;
+    aspect-ratio: 1.3;
+    margin: 0;
+    padding: 2px;
+    overflow: hidden;
     background: #fff9fd;
-    border: 2px solid #eddfeb;
-    border-radius: 14px;
-    box-shadow: 0 3px 6px #b978a110;
+    border: 1px solid #eddfeb;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px #b978a110;
 }
 
 .mail-envelope img {
@@ -409,46 +467,54 @@
 }
 
 .mail-envelope.selected {
-    border-color: #ad4b90;
+    border: 2px solid #ad4b90;
     background: #fff0fa;
-    box-shadow: 0 0 0 2px #e8badb;
+    box-shadow: 0 0 0 1px #e8badb;
 }
 
-/* ===== ДОПОЛНИТЕЛЬНЫЕ ВОЗМОЖНОСТИ ===== */
+
+/* ===== ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ ===== */
 
 .mail-options {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 18px;
+    gap: 6px;
+    margin-top: 12px;
 }
 
 .mail-option {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
     min-width: 0;
-    min-height: 64px;
-    padding: 8px 5px;
+    min-height: 50px;
+    margin: 0;
+    padding: 7px 4px;
     border: 1px solid var(--mail-border);
-    border-radius: 18px;
+    border-radius: 14px;
     background: #fff8fc;
     color: var(--mail-text);
-    font-size: clamp(12px, 3vw, 16px);
-    line-height: 1.3;
-    box-shadow: 0 3px 6px #b978a110;
+    font-size: clamp(11px, 3vw, 16px);
+    line-height: 1.2;
+    box-shadow: 0 2px 5px #b978a110;
+}
+
+.mail-option > span {
+    min-width: 0;
 }
 
 .mail-option-icon {
     display: inline-flex;
-    width: 24px;
-    height: 24px;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
     flex-shrink: 0;
-    font-size: 23px;
 }
 
 .mail-option-icon svg {
+    display: block;
     width: 100%;
     height: 100%;
 }
@@ -458,18 +524,20 @@
     border-color: #d99bc6;
 }
 
+
 /* ===== ПЕРЕКЛЮЧАТЕЛЬ ПЕРЕД СНОМ ===== */
 
 .mail-switch {
     position: relative;
     display: inline-block;
-    width: 34px;
-    height: 19px;
+    width: 29px;
+    height: 17px;
     flex-shrink: 0;
 }
 
 .mail-switch input {
     position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     margin: 0;
@@ -489,8 +557,8 @@
 .mail-switch-track::before {
     content: "";
     position: absolute;
-    width: 15px;
-    height: 15px;
+    width: 13px;
+    height: 13px;
     left: 1px;
     top: 1px;
     background: #fff;
@@ -503,7 +571,7 @@
 }
 
 .mail-switch input:checked + .mail-switch-track::before {
-    transform: translateX(15px);
+    transform: translateX(12px);
 }
 
 .mail-switch input:focus-visible + .mail-switch-track {
@@ -511,20 +579,17 @@
     outline-offset: 3px;
 }
 
+
 /* ===== ДОПОЛНИТЕЛЬНЫЕ ПОЛЯ ===== */
 
 .mail-extra {
-    margin-top: 12px;
-    padding: 12px;
-    background: #fff5fb;
+    margin-top: 9px;
+    padding: 10px;
     border: 1px solid var(--mail-border);
-    border-radius: 14px;
+    border-radius: 12px;
+    background: #fff5fb;
     text-align: left;
     font-size: 14px;
-}
-
-.mail-extra[hidden] {
-    display: none;
 }
 
 .mail-extra input {
@@ -533,17 +598,18 @@
 
 .mail-extra label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
 }
 
 .mail-attachment-preview {
     display: block;
     max-width: 100%;
     max-height: 180px;
-    margin: 10px auto;
+    margin: 8px auto;
     object-fit: contain;
     border-radius: 12px;
 }
+
 
 /* ===== КНОПКА ОТПРАВКИ ===== */
 
@@ -551,19 +617,21 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin: 22px 0 5px;
+    gap: 6px;
+    margin: 15px 0 4px;
 }
 
 .mail-send-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     flex: 1;
+    min-width: 0;
     max-width: 560px;
-    min-height: 55px;
-    padding: 13px 10px;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 7px;
     border: 1px solid #d66a9f;
     border-radius: 40px;
     background: linear-gradient(
@@ -571,15 +639,16 @@
         #ff92bd,
         #db609b
     );
-    color: white;
-    font-size: clamp(16px, 4vw, 25px);
-    line-height: 1.3;
+    color: #ffffff;
+    font-size: clamp(14px, 3.9vw, 25px);
+    line-height: 1.2;
     box-shadow: inset 0 1px 2px #ffffff60;
 }
 
 .mail-send-button svg {
-    width: 26px;
-    height: 26px;
+    display: block;
+    width: 23px;
+    height: 23px;
     flex-shrink: 0;
 }
 
@@ -596,18 +665,20 @@
     transform: rotate(20deg);
 }
 
+
 /* ===== БЫСТРЫЕ ЗНАКИ ВНИМАНИЯ ===== */
 
 .mail-quick-title {
-    margin: 0 0 15px;
+    margin: 0 0 10px;
     color: var(--mail-heading);
-    font-size: clamp(19px, 4.5vw, 27px);
+    font-size: clamp(17px, 4.1vw, 27px);
+    line-height: 1.3;
 }
 
 .mail-quick-actions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 7px;
 }
 
 .mail-quick-button {
@@ -615,47 +686,57 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 3px;
     min-width: 0;
-    min-height: 100px;
-    padding: 12px 5px;
-    background: #fff7fc;
+    min-height: 79px;
+    margin: 0;
+    padding: 6px 3px;
     border: 1px solid var(--mail-border);
-    border-radius: 24px;
+    border-radius: 18px;
+    background: #fff7fc;
     color: var(--mail-text);
-    font-size: clamp(13px, 3.3vw, 19px);
-    line-height: 1.25;
-    box-shadow: 0 3px 7px #b978a110;
+    font-size: clamp(12px, 3.3vw, 19px);
+    line-height: 1.2;
+    box-shadow: 0 2px 5px #b978a110;
+}
+
+.mail-quick-button span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .mail-quick-button img {
     display: block;
-    width: 43px;
-    height: 43px;
+    width: 52px;
+    height: 42px;
     object-fit: contain;
 }
+
 
 /* ===== СПИСКИ ПИСЕМ ===== */
 
 .mail-letter-list {
     display: grid;
-    gap: 12px;
+    gap: 10px;
 }
 
 .mail-letter-card {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
     border: 1px solid var(--mail-border);
-    border-radius: 16px;
+    border-radius: 14px;
     background: #fff9fd;
+    color: var(--mail-text);
     text-align: left;
 }
 
 .mail-letter-card img {
+    display: block;
     width: 65px;
-    height: 55px;
+    height: 50px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -668,7 +749,7 @@
 
 .mail-letter-subject {
     margin: 0 0 5px;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: bold;
 }
 
@@ -684,215 +765,199 @@
 }
 
 .mail-empty {
-    padding: 30px 12px;
-    text-align: center;
+    padding: 25px 10px;
     color: #a77a99;
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
 }
 
 .mail-empty img {
     display: block;
-    width: 55px;
-    height: 55px;
-    margin: 0 auto 15px;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 10px;
     object-fit: contain;
-    opacity: 0.55;
+    opacity: 0.65;
 }
+
 
 /* ===== СЛУЖЕБНЫЕ СООБЩЕНИЯ ===== */
 
 .mail-notice {
-    margin-top: 12px;
-    padding: 12px;
+    margin-top: 10px;
+    padding: 10px;
     border: 1px solid #e8c9de;
-    border-radius: 14px;
+    border-radius: 12px;
     background: #fce9f5;
     color: var(--mail-text);
     font-size: 14px;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-.mail-notice[hidden] {
-    display: none;
+
+/* ===== ВОЗВРАЩЕНИЕ В КОМНАТКУ ===== */
+
+.mail-return {
+    margin: 15px 0 10px;
+    text-align: center;
 }
 
-/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+.mail-return-button {
+    width: 100%;
+    max-width: 350px;
+    min-height: 45px;
+    padding: 10px 15px;
+    border: 1px solid var(--mail-border);
+    border-radius: 18px;
+    background: #fff8fc;
+    color: var(--mail-text);
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.mail-footer {
+    padding: 8px 0 15px;
+    color: #b28ba7;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
 
 @media (max-width: 480px) {
 
-    .mail-page {
-        padding: 6px;
-        border-radius: 18px;
-    }
-
-    .mail-banner {
-        border-width: 3px;
-        border-radius: 19px;
-    }
-
-    .mail-intro {
-        gap: 7px;
-        margin-left: 2px;
-        margin-right: 2px;
-    }
-
-    .mail-decor-paw {
-        width: 25px;
-        height: 25px;
-    }
-
-    .mail-navigation {
-        gap: 7px;
+    .mail-shell {
+        padding: 7px;
     }
 
     .mail-tab {
-        flex-basis: calc((100% - 14px) / 3);
-        gap: 5px;
-        min-height: 52px;
-        padding: 8px 4px;
-        border-radius: 15px;
+        gap: 3px;
+        min-height: 44px;
     }
 
     .mail-tab-icon {
-        width: 20px;
-        font-size: 20px;
-    }
-
-    .mail-panel {
-        padding: 9px;
-        border-radius: 19px;
-    }
-
-    .mail-editor {
-        padding: 8px;
-    }
-
-    .mail-addresses {
-        gap: 6px;
-    }
-
-    .mail-address {
-        gap: 4px;
-        font-size: 13px;
-    }
-
-    .mail-address-value {
-        font-size: 13px;
-        padding: 8px 3px;
-    }
-
-    .mail-envelopes {
-        gap: 5px;
-    }
-
-    .mail-envelope {
-        padding: 3px;
-        border-radius: 10px;
-    }
-
-    .mail-options {
-        gap: 5px;
+        width: 17px;
+        height: 19px;
     }
 
     .mail-option {
-        flex-direction: column;
-        min-height: 78px;
-        padding: 7px 3px;
-        border-radius: 14px;
+        flex-wrap: wrap;
+        min-height: 60px;
     }
 
     .mail-option-icon {
-        width: 22px;
-        height: 22px;
+        width: 19px;
+        height: 19px;
     }
 
-    .mail-send-row {
-        gap: 7px;
+    .mail-option .mail-switch {
+        margin: 0 4px;
     }
 
-    .mail-quick-actions {
-        gap: 6px;
+    .mail-decor-paw {
+        width: 30px;
+        height: 30px;
     }
 
-    .mail-quick-button {
-        min-height: 95px;
-        border-radius: 18px;
-    }
-
-    .mail-quick-button img {
-        width: 36px;
-        height: 36px;
+    .mail-send-button {
+        gap: 5px;
     }
 }
 
-/* ===== ОСОБЕННО УЗКИЕ ЭКРАНЫ ===== */
+
+/* ===== ОЧЕНЬ УЗКИЕ ЭКРАНЫ ===== */
 
 @media (max-width: 360px) {
 
     .mail-tab {
         flex-direction: column;
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .mail-addresses {
         grid-template-columns: 1fr;
     }
 
-    .mail-send-row .mail-decor-paw {
-        width: 18px;
-        height: 18px;
+    .mail-option {
+        flex-direction: column;
+        font-size: 11px;
     }
 
-    .mail-send-button {
-        font-size: 15px;
+    .mail-send-row .mail-decor-paw {
+        width: 22px;
+        height: 22px;
     }
 
     .mail-quick-button {
-        font-size: 12px;
+        font-size: 11px;
     }
 }
 
-/* ===== КОМПЬЮТЕРНАЯ ВЕРСИЯ ===== */
+
+/* ===== ПЛАНШЕТЫ И КОМПЬЮТЕРЫ ===== */
 
 @media (min-width: 768px) {
 
-    .mail-page {
-        padding: 18px;
+    .mail-shell {
+        padding: 15px;
     }
 
     .mail-panel {
-        padding: 20px;
+        padding: 16px;
+    }
+
+    .mail-editor {
+        padding: 12px;
+    }
+
+    .mail-tab {
+        min-height: 60px;
+    }
+
+    .mail-tab-icon {
+        width: 28px;
+        height: 28px;
     }
 
     .mail-textarea {
-        min-height: 230px;
+        min-height: 200px;
     }
 
     .mail-decor-paw {
-        width: 40px;
-        height: 40px;
+        width: 48px;
+        height: 48px;
     }
 
-    .mail-envelope {
-        padding: 10px;
+    .mail-option {
+        min-height: 65px;
     }
 
     .mail-quick-button {
-        min-height: 125px;
+        min-height: 110px;
     }
 
     .mail-quick-button img {
-        width: 52px;
-        height: 52px;
+        width: 65px;
+        height: 55px;
+    }
+
+    .mail-send-button {
+        min-height: 60px;
     }
 }
+
+
+/* ===== НАВЕДЕНИЕ МЫШИ ===== */
 
 @media (hover: hover) {
 
     .mail-tab:hover,
     .mail-option:hover,
-    .mail-quick-button:hover {
+    .mail-quick-button:hover,
+    .mail-return-button:hover {
         background: #fce4f4;
         border-color: #dca3cc;
     }
@@ -910,4 +975,7 @@
     }
 }
 
-/* ===== КОНЕЦ ОФОРМЛЕНИЯ ПОЧТЫ ===== */
+
+/* =========================================
+   КОНЕЦ ОФОРМЛЕНИЯ ПОЧТЫ
+   ========================================= */
