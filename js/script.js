@@ -152,3 +152,36 @@ function closeSection() {
 function returnHome() {
   location.reload();
 }
+
+// Автоматический выбор времени года
+function updateSeason() {
+  const month = Number(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Yekaterinburg",
+      month: "numeric"
+    }).format(new Date())
+  );
+
+  let seasonImage;
+
+  if (month === 12 || month <= 2) {
+    seasonImage = "01_winter_cottage.png";
+  } else if (month <= 5) {
+    seasonImage = "02_spring_cottage.png";
+  } else if (month <= 8) {
+    seasonImage = "03_summer_cottage.png";
+  } else {
+    seasonImage = "04_autumn_cottage.png";
+  }
+
+  const houseImage = document.querySelector(".house img");
+
+  if (houseImage) {
+    houseImage.src = "images/" + seasonImage;
+    houseImage.alt = "Наш сказочный домик";
+  }
+}
+
+// Определяем сезон при открытии сайта
+updateSeason();
+
