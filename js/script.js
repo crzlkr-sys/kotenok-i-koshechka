@@ -182,6 +182,16 @@ function updateSeason() {
   }
 }
 
-// Определяем сезон при открытии сайта
+// Проверка автоматической смены сезона
 updateSeason();
+
+alert(
+  "Текущий месяц: " +
+  new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Yekaterinburg",
+    month: "numeric"
+  }).format(new Date()) +
+  "\nИзображение: " +
+  document.querySelector(".house img")?.getAttribute("src")
+);
 
