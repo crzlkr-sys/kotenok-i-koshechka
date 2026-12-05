@@ -38,9 +38,15 @@ function selectCharacter(name) {
 
 function enterHome() {
 
-  if (!selectedCharacter) return;
+  if (
+    selectedCharacter !== "Котёнок" &&
+    selectedCharacter !== "Кошечка"
+  ) return;
 
-  localStorage.setItem("selectedCharacter", selectedCharacter);
+  localStorage.setItem(
+    "selectedCharacter",
+    selectedCharacter
+  );
 
   document.getElementById("app").innerHTML = `
     <div class="home-page">
@@ -112,7 +118,7 @@ function enterHome() {
 
         <h2>Куда отправимся?</h2>
 
-        <button onclick="showSection('Почта')">
+        <button onclick="openMail()">
           💌 Наша почта
         </button>
 
@@ -156,72 +162,83 @@ function enterHome() {
   updateClock();
   updateWeather();
 
+  window.scrollTo(0, 0);
+
 }
 
 
-// ===== ОТКРЫТИЕ РАЗДЕЛОВ =====
+// ===== ПЕРЕХОД В НАШУ ПОЧТУ =====
+
+function openMail() {
+
+  if (
+    selectedCharacter !== "Котёнок" &&
+    selectedCharacter !== "Кошечка"
+  ) return;
+
+  localStorage.setItem(
+    "selectedCharacter",
+    selectedCharacter
+  );
+
+  window.location.href = "pages/mail.html";
+
+}
+
+
+// ===== ВОЗВРАЩЕНИЕ ИЗ ДРУГИХ КОМНАТ =====
+
+function restoreRoom() {
+
+  const parameters = new URLSearchParams(
+    window.location.search
+  );
+
+  if (parameters.get("room") !== "1") {
+    return;
+  }
+
+  const savedCharacter = localStorage.getItem(
+    "selectedCharacter"
+  );
+
+  if (
+    savedCharacter === "Котёнок" ||
+    savedCharacter === "Кошечка"
+  ) {
+
+    selectedCharacter = savedCharacter;
+
+    enterHome();
+
+  } else {
+
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname
+    );
+
+  }
+
+}
+
+
+// ===== ОТКРЫТИЕ ОСТАЛЬНЫХ РАЗДЕЛОВ =====
 
 function showSection(section) {
 
-  const content = document.getElementById("room-content");
-
-  if (!content) return;
-
-
-  // ===== НАША МАЛЕНЬКАЯ ПОЧТА =====
-
   if (section === "Почта") {
 
-    content.innerHTML = `
-      <div id="mail-container"></div>
-
-      <button
-        type="button"
-        class="back-button"
-        onclick="closeSection()">
-        ← Вернуться в комнату
-      </button>
-    `;
-
-    const mailContainer =
-      document.getElementById("mail-container");
-
-    if (
-      typeof LittleMail !== "undefined" &&
-      typeof LittleMail.open === "function"
-    ) {
-
-      LittleMail.open(
-        mailContainer,
-        selectedCharacter
-      );
-
-    } else {
-
-      mailContainer.innerHTML = `
-        <h2>Наша маленькая почта ♡</h2>
-
-        <p>
-          Не удалось открыть почту.
-          Попробуй обновить страницу.
-        </p>
-      `;
-
-      console.error("Модуль LittleMail не загружен");
-
-    }
-
-    content.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    openMail();
 
     return;
 
   }
 
+  const content = document.getElementById("room-content");
 
-  // ===== ОСТАЛЬНЫЕ РАЗДЕЛЫ =====
+  if (!content) return;
 
   const descriptions = {
 
@@ -293,7 +310,11 @@ function closeSection() {
 
 function returnHome() {
 
-  location.reload();
+  selectedCharacter = "";
+
+  localStorage.removeItem("selectedCharacter");
+
+  window.location.href = "index.html";
 
 }
 
@@ -569,10 +590,13 @@ async function updateWeather() {
 }
 
 
-// ===== АВТОМАТИЧЕСКОЕ ОБНОВЛЕНИЕ =====
+// ===== ЗАПУСК САЙТА =====
 
-// Определяем сезон при открытии сайта
+// Определяем текущий сезон
 updateSeason();
+
+// Проверяем возвращение в комнатку
+restoreRoom();
 
 // Обновляем часы каждую секунду
 setInterval(updateClock, 1000);
