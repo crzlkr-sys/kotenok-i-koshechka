@@ -362,3 +362,145 @@ margin: 0 auto;
 height: 150px;
 }
   }
+
+/* ===== ВНУТРЕННЯЯ СТРАНИЦА ===== */
+
+.home-page {
+  width: 100%;
+  max-width: 650px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 22px 16px 35px;
+  box-sizing: border-box;
+  background: #fff8fb;
+  color: #70566a;
+  text-align: center;
+}
+
+.home-header {
+  padding: 15px 10px 20px;
+}
+
+.home-header p:first-child {
+  color: #c28aa9;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.home-header h1 {
+  color: #9c718e;
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.home-header p:last-child {
+  font-size: 15px;
+}
+
+.room {
+  background: #f7eaf0;
+  border: 1px solid #efd6e2;
+  border-radius: 25px;
+  padding: 15px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 18px #d9b8c533;
+}
+
+.room-window {
+  width: 100%;
+  min-height: 190px;
+  background: linear-gradient(
+    145deg,
+    #dcecf2,
+    #f7dce9,
+    #f9eddf
+  );
+  border-radius: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.room-window img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+}
+
+.room-character img {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  margin-top: 12px;
+}
+
+.room h2 {
+  color: #a87998;
+  font-size: 21px;
+}
+
+.room p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.home-navigation {
+  margin-top: 25px;
+}
+
+.home-navigation h2 {
+  color: #a87998;
+  margin-bottom: 17px;
+}
+
+.home-navigation button,
+.room-content button {
+  width: 100%;
+  padding: 15px;
+  margin: 6px 0;
+  border: 1px solid #efd4e1;
+  border-radius: 16px;
+  background: #fff;
+  color: #89677e;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.home-navigation button:active,
+.room-content button:active {
+  transform: scale(0.97);
+  background: #f9e8f0;
+}
+
+.room-content {
+  margin-top: 25px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #efd6e2;
+  border-radius: 20px;
+  line-height: 1.7;
+}
+
+.room-content h2 {
+  color: #a87998;
+}
+
+.back-button {
+  margin-top: 25px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #efdce7;
+  color: #89677e;
+  font-size: 14px;
+}
+
+.home-page footer {
+  margin-top: 30px;
+  color: #b999aa;
+  font-size: 12px;
+}
+
