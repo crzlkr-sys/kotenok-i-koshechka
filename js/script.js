@@ -5,6 +5,7 @@ let selectedCharacter = "";
 const homeTimezone = "Asia/Yekaterinburg";
 
 function selectCharacter(name) {
+
   selectedCharacter = name;
 
   document.querySelectorAll(".character").forEach(card => {
@@ -29,6 +30,7 @@ function selectCharacter(name) {
   }
 
   document.getElementById("enter-button").disabled = false;
+
 }
 
 
@@ -163,21 +165,84 @@ function showSection(section) {
 
   const content = document.getElementById("room-content");
 
+  if (!content) return;
+
+
+  // ===== НАША МАЛЕНЬКАЯ ПОЧТА =====
+
+  if (section === "Почта") {
+
+    content.innerHTML = `
+      <div id="mail-container"></div>
+
+      <button
+        type="button"
+        class="back-button"
+        onclick="closeSection()">
+        ← Вернуться в комнату
+      </button>
+    `;
+
+    const mailContainer =
+      document.getElementById("mail-container");
+
+    if (
+      typeof LittleMail !== "undefined" &&
+      typeof LittleMail.open === "function"
+    ) {
+
+      LittleMail.open(
+        mailContainer,
+        selectedCharacter
+      );
+
+    } else {
+
+      mailContainer.innerHTML = `
+        <h2>Наша маленькая почта ♡</h2>
+
+        <p>
+          Не удалось открыть почту.
+          Попробуй обновить страницу.
+        </p>
+      `;
+
+      console.error("Модуль LittleMail не загружен");
+
+    }
+
+    content.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+    return;
+
+  }
+
+
+  // ===== ОСТАЛЬНЫЕ РАЗДЕЛЫ =====
+
   const descriptions = {
-    "Почта": "Здесь появится наша личная почта, где мы сможем писать друг другу письма 💌",
 
-    "Воспоминания": "Здесь будут храниться наши фотографии и самые тёплые моменты 📖",
+    "Воспоминания":
+      "Здесь будут храниться наши фотографии и самые тёплые моменты 📖",
 
-    "Наше будущее": "Здесь соберём наши мечты и общие планы 🌷",
+    "Наше будущее":
+      "Здесь соберём наши мечты и общие планы 🌷",
 
-    "Играем": "Здесь нас будут ждать маленькие игры для двоих 🎮",
+    "Играем":
+      "Здесь нас будут ждать маленькие игры для двоих 🎮",
 
-    "Наш дом": "Здесь можно будет менять сезоны, погоду и украшения 🏡",
+    "Наш дом":
+      "Здесь можно будет менять сезоны, погоду и украшения 🏡",
 
-    "Отдых вместе": "Здесь появится наше уютное место для совместного отдыха ☁️"
+    "Отдых вместе":
+      "Здесь появится наше уютное место для совместного отдыха ☁️"
+
   };
 
-  if (!content || !descriptions[section]) return;
+  if (!descriptions[section]) return;
 
   content.innerHTML = `
     <h2>${section} ♡</h2>
@@ -201,8 +266,25 @@ function showSection(section) {
 
 function closeSection() {
 
-  document.getElementById("room-content").innerHTML =
+  const content =
+    document.getElementById("room-content");
+
+  if (!content) return;
+
+  content.innerHTML =
     "<p>Выбери, куда хочешь заглянуть ♡</p>";
+
+  const navigation =
+    document.querySelector(".home-navigation");
+
+  if (navigation) {
+
+    navigation.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }
 
 }
 
@@ -210,7 +292,9 @@ function closeSection() {
 // ===== ВОЗВРАЩЕНИЕ НА ГЛАВНЫЙ ЭКРАН =====
 
 function returnHome() {
+
   location.reload();
+
 }
 
 
