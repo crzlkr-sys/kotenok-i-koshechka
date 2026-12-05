@@ -1,3 +1,4 @@
+
 // Выбранный персонаж
 let selectedCharacter = "";
 
@@ -26,55 +27,59 @@ function selectCharacter(name) {
         : "Привет, Кошечка! Добро пожаловать домой 🎀";
   }
 
-  const button = document.getElementById("enter-button");
-
-  if (button) {
-    button.disabled = false;
-  }
+  document.getElementById("enter-button").disabled = false;
 }
 
-// Вход в домик
+// Вход во внутреннюю комнату
 function enterHome() {
-  if (!selectedCharacter) {
-    alert("Сначала выбери своего персонажа 💗");
-    return;
-  }
+  if (!selectedCharacter) return;
 
   localStorage.setItem("selectedCharacter", selectedCharacter);
 
-  const isKitten = selectedCharacter === "Котёнок";
-
-  const characterImage = isKitten
-    ? "images/05_boy_kitten.png"
-    : "images/06_girl_kitten.png";
+  const characterImage =
+    selectedCharacter === "Котёнок"
+      ? "images/05_boy_kitten.png"
+      : "images/06_girl_kitten.png";
 
   document.getElementById("app").innerHTML = `
     <div class="home-page">
 
-      <h1>Наш маленький домик 🏡</h1>
+      <header class="home-header">
+        <p>НАШ МАЛЕНЬКИЙ МИР ♡</p>
+        <h1>Наша уютная комнатка 🏡</h1>
+        <p>С возвращением, ${selectedCharacter}!</p>
+      </header>
 
-      <p class="home-greeting">
-        С возвращением, ${selectedCharacter}!
-      </p>
+      <section class="room">
 
-      <div class="home-house">
-        <img
-          src="images/02_spring_cottage.png"
-          alt="Наш весенний домик">
-      </div>
+        <div class="room-window">
+          <div class="room-decoration">
+            <span>🪟</span>
+            <span>🌷</span>
+            <span>🕯️</span>
+          </div>
+          <div class="room-furniture">
+            🛋️　🧸　📚
+          </div>
+        </div>
 
-      <div class="home-character">
-        <img src="${characterImage}" alt="${selectedCharacter}">
-      </div>
+        <div class="room-character">
+          <img
+            src="${characterImage}"
+            alt="${selectedCharacter}">
+        </div>
 
-      <h2>Здесь начинается наша история 💗</h2>
+        <h2>Ты уже дома 💗</h2>
 
-      <p class="home-description">
-        Это наш маленький уголок,
-        где всегда рады друг другу.
-      </p>
+        <p>
+          Здесь тепло, уютно и всегда ждут друг друга.
+        </p>
 
-      <div class="home-menu">
+      </section>
+
+      <section class="home-navigation">
+
+        <h2>Куда отправимся?</h2>
 
         <button onclick="showSection('Почта')">
           💌 Наша почта
@@ -88,22 +93,72 @@ function enterHome() {
           🌷 Наше будущее
         </button>
 
-      </div>
+        <button onclick="showSection('Играем')">
+          🎮 Играем
+        </button>
+
+        <button onclick="showSection('Наш дом')">
+          🏡 Наш дом
+        </button>
+
+        <button onclick="showSection('Отдых вместе')">
+          ☁️ Отдых вместе
+        </button>
+
+      </section>
+
+      <section id="room-content" class="room-content">
+        <p>Выбери, куда хочешь заглянуть ♡</p>
+      </section>
 
       <button class="back-button" onclick="returnHome()">
         ← Вернуться на главный экран
       </button>
 
+      <footer>
+        Сделано с любовью для двоих ♡
+      </footer>
+
     </div>
   `;
 }
 
-// Демонстрационные разделы
+// Открытие разделов
 function showSection(section) {
-  alert(section + " скоро откроется 💗");
+  const content = document.getElementById("room-content");
+
+  const descriptions = {
+    "Почта": "Здесь появится наша личная почта, где мы сможем писать друг другу письма 💌",
+    "Воспоминания": "Здесь будут храниться наши фотографии и самые тёплые моменты 📖",
+    "Наше будущее": "Здесь соберём наши мечты и общие планы 🌷",
+    "Играем": "Здесь нас будут ждать маленькие игры для двоих 🎮",
+    "Наш дом": "Здесь можно будет менять сезоны, погоду и украшения 🏡",
+    "Отдых вместе": "Здесь появится наше уютное место для совместного отдыха ☁️"
+  };
+
+  if (!content || !descriptions[section]) return;
+
+  content.innerHTML = `
+    <h2>${section} ♡</h2>
+    <p>${descriptions[section]}</p>
+    <button onclick="closeSection()">
+      ← Вернуться в комнату
+    </button>
+  `;
+
+  content.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
-// Возвращение на первый экран
+// Закрытие раздела
+function closeSection() {
+  document.getElementById("room-content").innerHTML =
+    "<p>Выбери, куда хочешь заглянуть ♡</p>";
+}
+
+// Возвращение на главный экран
 function returnHome() {
   location.reload();
 }
