@@ -521,3 +521,69 @@ height: 150px;
   object-fit: contain;
 }
 
+/* ===== ПОГОДНАЯ КАРТОЧКА ===== */
+
+.weather-card {
+  margin: 18px 0 22px;
+  padding: 18px 12px;
+  background: linear-gradient(
+    145deg,
+    #fff7fb,
+    #eee5f7
+  );
+  border: 1px solid #e8cddd;
+  border-radius: 22px;
+  box-shadow: 0 5px 15px #cba7c326;
+  text-align: center;
+}
+
+.weather-title {
+  color: #b184a1;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.weather-city {
+  color: #89677e;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.weather-icon {
+  font-size: 46px;
+  margin: 10px 0 4px;
+}
+
+.weather-temperature {
+  font-size: 36px;
+  font-weight: bold;
+  color: #9c718e;
+}
+
+.weather-description {
+  font-size: 16px;
+  color: #89677e;
+  margin-top: 5px;
+}
+
+.weather-clock {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #e8d4e5;
+  color: #89677e;
+  font-size: 14px;
+}
+
+#orenburg-time {
+  font-weight: bold;
+}
+
+.weather-source {
+  display: inline-block;
+  margin-top: 12px;
+  color: #94758a;
+  font-size: 10px;
+  text-decoration: none;
+}
+
