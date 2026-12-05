@@ -54,10 +54,15 @@ function enterHome() {
 
         <div class="room-window">
           <img
+            id="bedroom-image"
             src="images/bedroom_spring.png"
             alt="Наша уютная спальня">
         </div>
 
+        <p id="weather-info">
+          Узнаём погоду за окном... ♡
+        </p>
+  
         <h2>Ты уже дома 💗</h2>
 
         <p>
@@ -111,6 +116,8 @@ function enterHome() {
 
     </div>
   `;
+  
+  updateWeather();
 }
 
 // Открытие разделов
@@ -185,3 +192,98 @@ function updateSeason() {
 // Определяем сезон при открытии сайта
 updateSeason();
 
+// Получение текущей погоды Оренбурга
+async function updateWeather() {
+
+  const bedroom = document.getElementById("bedroom-image");
+  const weatherInfo = document.getElementById("weather-info");
+
+  if (!bedroom || !weatherInfo) return;
+
+  try {
+
+    const response = await fetch(
+      "https://api.open-meteo.com/v1/forecast?latitude=51.77&longitude=55.10&current=temperature_2m,weather_code,wind_speed_10m&timezone=Asia%2FYekaterinburg"
+    );
+
+    if (!response.ok) {
+      throw new Error("Ошибка получения погоды");
+    }
+
+    const data = await response.json();
+
+    const temperature = data.current.temperature_2m;
+    const weatherCode = data.current.weather_code;
+    const windSpeed = data.current.wind_speed_10m;
+
+    const month = Number(
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Yekaterinburg",
+        month: "numeric"
+      }).format(new Date())
+    );
+
+    const isWinter = month === 12 || month <= 2;
+
+    let image = "bedroom_spring.png";
+    let description = "☁️ Облачно";
+
+    const isSnow = [71, 73, 75, 77, 85, 86].includes(weatherCode);
+
+    if (weatherCode === 0 || weatherCode === 1) {
+      description = "☀️ Ясно";
+    } else if (isSnow) {
+      description = "❄️ Снег";
+    } else if ([45, 48].includes(weatherCode)) {
+      description = "🌫️ Туман";
+    } else if (weatherCode >= 95) {
+      description = "⛈️ Гроза";
+    } else if (
+      [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(weatherCode)
+    ) {
+      description = "🌧️ Осадки";
+    }
+
+    if (isWinter) {
+
+      image = "bedroom_winter_cloudy.png";
+
+      if (weatherCode === 0 || weatherCode === 1) {
+
+        image = "bedroom_winter_sunny.png";
+
+      } else if (isSnow && windSpeed >= 40) {
+
+        image = "bedroom_winter_blizzard.png";
+        description = "🌨️ Снег и сильный ветер";
+
+      } else if (isSnow) {
+
+        image = "bedroom_snow.png";
+
+      }
+
+    }
+
+    bedroom.src = "images/" + image;
+
+    weatherInfo.textContent =
+      "Оренбург · " +
+      description +
+      " · " +
+      Math.round(temperature) +
+      "°C · Open-Meteo";
+
+  } catch (error) {
+
+    weatherInfo.textContent =
+      "Пока не удалось узнать погоду за окном ♡";
+
+    console.error(error);
+
+  }
+
+}
+
+// Обновляем погоду каждые 30 минут
+setInterval(updateWeather, 30 * 60 * 1000);
