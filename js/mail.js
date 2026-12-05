@@ -1,913 +1,1182 @@
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
-   Оформление почтового раздела
+   Программный модуль
    ========================================= */
 
-.mail-page {
-    --mail-text: #85436f;
-    --mail-heading: #a14c85;
-    --mail-border: #ead4e4;
-    --mail-pink: #e879ad;
-    --mail-light: #fff7fc;
-
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 10px;
-    box-sizing: border-box;
-    background: linear-gradient(
-        160deg,
-        #fff8fc,
-        #fceef8,
-        #fff5fa
-    );
-    border-radius: 25px;
-    color: var(--mail-text);
-    font-family: Georgia, "Times New Roman", serif;
-    text-align: center;
-}
-
-.mail-page *,
-.mail-page *::before,
-.mail-page *::after {
-    box-sizing: border-box;
-}
-
-.mail-page button,
-.mail-page input,
-.mail-page textarea {
-    font-family: inherit;
-}
-
-.mail-page button {
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.mail-page button:focus-visible,
-.mail-page input:focus-visible,
-.mail-page textarea:focus-visible {
-    outline: 2px solid #d783b6;
-    outline-offset: 3px;
-}
-
-/* ===== ПИСЬМЕННЫЙ СТОЛИК ===== */
-
-.mail-banner {
-    width: 100%;
-    overflow: hidden;
-    border: 4px solid #f5dce9;
-    border-radius: 24px;
-}
-
-.mail-banner img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-/* ===== ЗАГОЛОВОК ===== */
-
-.mail-title {
-    margin: 12px 0 4px;
-    color: var(--mail-heading);
-    font-size: clamp(22px, 5vw, 36px);
-    font-weight: bold;
-    line-height: 1.25;
-}
-
-/* ===== БАНТИК И ЛЕНТОЧКА ===== */
-
-.mail-ribbon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48%;
-    margin: 0 auto;
-}
-
-.mail-ribbon::before,
-.mail-ribbon::after {
-    content: "";
-    flex: 1;
-    height: 2px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #b96c9e
-    );
-}
-
-.mail-ribbon::after {
-    transform: rotate(180deg);
-}
-
-.mail-ribbon img {
-    width: 42px;
-    height: 32px;
-    object-fit: contain;
-}
-
-/* ===== РОМАНТИЧЕСКАЯ ПОДПИСЬ ===== */
-
-.mail-intro {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 6px 8px 20px;
-}
-
-.mail-intro p {
-    flex: 1;
-    margin: 0;
-    font-size: clamp(14px, 3.5vw, 21px);
-    font-style: italic;
-    line-height: 1.5;
-}
-
-.mail-decor-paw {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-    opacity: 0.65;
-    flex-shrink: 0;
-}
-
-.mail-intro .mail-decor-paw:first-child {
-    transform: rotate(-20deg);
-}
-
-.mail-intro .mail-decor-paw:last-child {
-    transform: rotate(20deg);
-}
-
-/* ===== НАВИГАЦИЯ ПОЧТЫ ===== */
-
-.mail-navigation {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.mail-tab {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex: 0 1 calc((100% - 20px) / 3);
-    min-width: 0;
-    min-height: 60px;
-    padding: 10px 6px;
-    border: 1px solid var(--mail-border);
-    border-radius: 20px;
-    background: #fff8fc;
-    color: var(--mail-text);
-    font-size: clamp(13px, 3vw, 19px);
-    line-height: 1.2;
-    box-shadow: 0 3px 7px #b978a112;
-}
-
-.mail-tab:nth-child(4),
-.mail-tab:nth-child(5) {
-    flex-basis: 41%;
-}
-
-.mail-tab.active {
-    background: linear-gradient(
-        145deg,
-        #fce1f3,
-        #efb4df
-    );
-    border-color: #e4a5d2;
-    box-shadow: 0 0 0 4px #ffffff90;
-}
-
-.mail-tab-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 27px;
-    flex-shrink: 0;
-    font-size: 25px;
-    color: var(--mail-heading);
-}
-
-.mail-tab-icon svg {
-    width: 100%;
-    height: 100%;
-}
-
-/* ===== СЧЁТЧИК НЕПРОЧИТАННЫХ ===== */
-
-.mail-badge {
-    position: absolute;
-    top: -5px;
-    right: 7px;
-    min-width: 23px;
-    height: 23px;
-    padding: 2px 6px;
-    border-radius: 50px;
-    background: #ed6b9c;
-    color: white;
-    font-size: 14px;
-    line-height: 19px;
-    text-align: center;
-}
-
-.mail-badge[hidden] {
-    display: none;
-}
-
-/* ===== РАЗДЕЛИТЕЛЬ С ЛАПКОЙ ===== */
-
-.mail-divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48%;
-    gap: 9px;
-    margin: 18px auto;
-}
-
-.mail-divider::before,
-.mail-divider::after {
-    content: "";
-    flex: 1;
-    height: 2px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #d89ac6
-    );
-}
-
-.mail-divider::after {
-    transform: rotate(180deg);
-}
-
-.mail-divider img {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-    opacity: 0.7;
-}
-
-/* ===== ОСНОВНЫЕ ПАНЕЛИ ===== */
-
-.mail-panel {
-    margin: 12px 0;
-    padding: 13px;
-    background: #fff8fc85;
-    border: 1px solid var(--mail-border);
-    border-radius: 23px;
-    box-shadow: 0 3px 12px #b978a109;
-}
-
-.mail-panel-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 14px;
-    color: var(--mail-heading);
-    font-size: clamp(20px, 4.5vw, 28px);
-    text-align: left;
-}
-
-.mail-panel-title svg {
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-}
-
-/* ===== РЕДАКТОР ПИСЬМА ===== */
-
-.mail-editor {
-    padding: 10px;
-    border: 1px solid var(--mail-border);
-    border-radius: 20px;
-    background: #ffffff30;
-}
-
-.mail-addresses {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-.mail-address {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 0;
-    font-size: 16px;
-}
-
-.mail-address label {
-    flex-shrink: 0;
-}
-
-.mail-address-value {
-    flex: 1;
-    min-width: 0;
-    padding: 9px 5px;
-    background: #fff9fd;
-    border: 1px solid var(--mail-border);
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: bold;
-    text-align: center;
-}
-
-.mail-input,
-.mail-textarea {
-    display: block;
-    width: 100%;
-    margin: 0;
-    padding: 10px 12px;
-    border: 1px solid #e6d2e0;
-    border-radius: 12px;
-    background: #fffafd;
-    color: var(--mail-text);
-    font-family: inherit;
-    font-size: 16px;
-    outline: none;
-}
-
-.mail-input::placeholder,
-.mail-textarea::placeholder {
-    color: #b19aad;
-}
-
-.mail-input:focus,
-.mail-textarea:focus {
-    border-color: #d78cbf;
-    box-shadow: 0 0 0 3px #f4d5e940;
-}
-
-.mail-textarea-wrap {
-    position: relative;
-    margin-top: 10px;
-}
-
-.mail-textarea {
-    min-height: 170px;
-    padding-bottom: 45px;
-    resize: vertical;
-    line-height: 1.6;
-}
-
-.mail-textarea-paw {
-    position: absolute;
-    right: 13px;
-    bottom: 12px;
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-    opacity: 0.45;
-    pointer-events: none;
-}
-
-/* ===== ОФОРМЛЕНИЕ ПИСЬМА ===== */
-
-.mail-envelope-title {
-    margin: 15px 0 10px;
-    color: var(--mail-heading);
-    font-size: clamp(18px, 4vw, 24px);
-    font-weight: bold;
-    text-align: left;
-}
-
-.mail-envelopes {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-}
-
-.mail-envelope {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-    padding: 6px;
-    aspect-ratio: 1.35;
-    background: #fff9fd;
-    border: 2px solid #eddfeb;
-    border-radius: 14px;
-    box-shadow: 0 3px 6px #b978a110;
-}
-
-.mail-envelope img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.mail-envelope.selected {
-    border-color: #ad4b90;
-    background: #fff0fa;
-    box-shadow: 0 0 0 2px #e8badb;
-}
-
-/* ===== ДОПОЛНИТЕЛЬНЫЕ ВОЗМОЖНОСТИ ===== */
-
-.mail-options {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 18px;
-}
-
-.mail-option {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-width: 0;
-    min-height: 64px;
-    padding: 8px 5px;
-    border: 1px solid var(--mail-border);
-    border-radius: 18px;
-    background: #fff8fc;
-    color: var(--mail-text);
-    font-size: clamp(12px, 3vw, 16px);
-    line-height: 1.3;
-    box-shadow: 0 3px 6px #b978a110;
-}
-
-.mail-option-icon {
-    display: inline-flex;
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-    font-size: 23px;
-}
-
-.mail-option-icon svg {
-    width: 100%;
-    height: 100%;
-}
-
-.mail-option.active {
-    background: #f9dff0;
-    border-color: #d99bc6;
-}
-
-/* ===== ПЕРЕКЛЮЧАТЕЛЬ ПЕРЕД СНОМ ===== */
-
-.mail-switch {
-    position: relative;
-    display: inline-block;
-    width: 34px;
-    height: 19px;
-    flex-shrink: 0;
-}
-
-.mail-switch input {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-    z-index: 1;
-}
-
-.mail-switch-track {
-    position: absolute;
-    inset: 0;
-    background: #dfd1dc;
-    border: 1px solid #cdb9c8;
-    border-radius: 30px;
-}
-
-.mail-switch-track::before {
-    content: "";
-    position: absolute;
-    width: 15px;
-    height: 15px;
-    left: 1px;
-    top: 1px;
-    background: #fff;
-    border-radius: 50%;
-}
-
-.mail-switch input:checked + .mail-switch-track {
-    background: #df83b6;
-    border-color: #ce70a5;
-}
-
-.mail-switch input:checked + .mail-switch-track::before {
-    transform: translateX(15px);
-}
-
-.mail-switch input:focus-visible + .mail-switch-track {
-    outline: 2px solid #ad4b90;
-    outline-offset: 3px;
-}
-
-/* ===== ДОПОЛНИТЕЛЬНЫЕ ПОЛЯ ===== */
-
-.mail-extra {
-    margin-top: 12px;
-    padding: 12px;
-    background: #fff5fb;
-    border: 1px solid var(--mail-border);
-    border-radius: 14px;
-    text-align: left;
-    font-size: 14px;
-}
-
-.mail-extra[hidden] {
-    display: none;
-}
-
-.mail-extra input {
-    max-width: 100%;
-}
-
-.mail-extra label {
-    display: block;
-    margin-bottom: 8px;
-}
-
-.mail-attachment-preview {
-    display: block;
-    max-width: 100%;
-    max-height: 180px;
-    margin: 10px auto;
-    object-fit: contain;
-    border-radius: 12px;
-}
-
-/* ===== КНОПКА ОТПРАВКИ ===== */
-
-.mail-send-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin: 22px 0 5px;
-}
-
-.mail-send-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex: 1;
-    max-width: 560px;
-    min-height: 55px;
-    padding: 13px 10px;
-    border: 1px solid #d66a9f;
-    border-radius: 40px;
-    background: linear-gradient(
-        180deg,
-        #ff92bd,
-        #db609b
-    );
-    color: white;
-    font-size: clamp(16px, 4vw, 25px);
-    line-height: 1.3;
-    box-shadow: inset 0 1px 2px #ffffff60;
-}
-
-.mail-send-button svg {
-    width: 26px;
-    height: 26px;
-    flex-shrink: 0;
-}
-
-.mail-send-button:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-}
-
-.mail-send-row .mail-decor-paw:first-child {
-    transform: rotate(-20deg);
-}
-
-.mail-send-row .mail-decor-paw:last-child {
-    transform: rotate(20deg);
-}
-
-/* ===== БЫСТРЫЕ ЗНАКИ ВНИМАНИЯ ===== */
-
-.mail-quick-title {
-    margin: 0 0 15px;
-    color: var(--mail-heading);
-    font-size: clamp(19px, 4.5vw, 27px);
-}
-
-.mail-quick-actions {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.mail-quick-button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-width: 0;
-    min-height: 100px;
-    padding: 12px 5px;
-    background: #fff7fc;
-    border: 1px solid var(--mail-border);
-    border-radius: 24px;
-    color: var(--mail-text);
-    font-size: clamp(13px, 3.3vw, 19px);
-    line-height: 1.25;
-    box-shadow: 0 3px 7px #b978a110;
-}
-
-.mail-quick-button img {
-    display: block;
-    width: 43px;
-    height: 43px;
-    object-fit: contain;
-}
-
-/* ===== СПИСКИ ПИСЕМ ===== */
-
-.mail-letter-list {
-    display: grid;
-    gap: 12px;
-}
-
-.mail-letter-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border: 1px solid var(--mail-border);
-    border-radius: 16px;
-    background: #fff9fd;
-    text-align: left;
-}
-
-.mail-letter-card img {
-    width: 65px;
-    height: 55px;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-.mail-letter-info {
-    flex: 1;
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.mail-letter-subject {
-    margin: 0 0 5px;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.mail-letter-date {
-    margin: 0;
-    color: #b28ba7;
-    font-size: 12px;
-}
-
-.mail-letter-card.unread {
-    background: #fce7f5;
-    border-color: #dca2cb;
-}
-
-.mail-empty {
-    padding: 30px 12px;
-    text-align: center;
-    color: #a77a99;
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-.mail-empty img {
-    display: block;
-    width: 55px;
-    height: 55px;
-    margin: 0 auto 15px;
-    object-fit: contain;
-    opacity: 0.55;
-}
-
-/* ===== СЛУЖЕБНЫЕ СООБЩЕНИЯ ===== */
-
-.mail-notice {
-    margin-top: 12px;
-    padding: 12px;
-    border: 1px solid #e8c9de;
-    border-radius: 14px;
-    background: #fce9f5;
-    color: var(--mail-text);
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.mail-notice[hidden] {
-    display: none;
-}
-
-/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
-
-@media (max-width: 480px) {
-
-    .mail-page {
-        padding: 6px;
-        border-radius: 18px;
+const LittleMail = (() => {
+
+    const imagePath = "images/mail/";
+    const decorPath = imagePath + "decorations/";
+    const envelopePath = imagePath + "envelopes/";
+
+    const envelopes = [
+        {
+            name: "Розовое сердечко",
+            file: "envelope_pink_heart.png"
+        },
+        {
+            name: "Нежная лаванда",
+            file: "envelope_lavender.png"
+        },
+        {
+            name: "Цветочная нежность",
+            file: "envelope_peach_flower.png"
+        },
+        {
+            name: "Зимняя сказка",
+            file: "envelope_blue_snowflake.png"
+        },
+        {
+            name: "Лунная ночь",
+            file: "envelope_night_moon.png"
+        }
+    ];
+
+    let root = null;
+    let sender = "";
+    let recipient = "";
+    let activeTab = "compose";
+    let selectedEnvelope = 0;
+    let photoUrl = null;
+    let photoFile = null;
+
+    let draft = createEmptyDraft();
+
+    function createEmptyDraft() {
+        return {
+            subject: "",
+            message: "",
+            future: false,
+            date: "",
+            bedtime: false
+        };
     }
 
-    .mail-banner {
-        border-width: 3px;
-        border-radius: 19px;
+    /* ===== ВСТРОЕННЫЕ ИКОНКИ ===== */
+
+    const icons = {
+
+        feather: `
+            <path d="M20 3C13 2 6 8 5 17l-2 4"/>
+            <path d="M20 3c1 8-5 15-15 14"/>
+            <path d="M5 17L17 6"/>
+            <path d="M9 13l-1-5"/>
+            <path d="M9 13l6 1"/>
+        `,
+
+        inbox: `
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="M3 6l9 7 9-7"/>
+        `,
+
+        plane: `
+            <path d="M22 2L2 10l8 3 4 9 8-20z"/>
+            <path d="M10 13L22 2"/>
+        `,
+
+        heart: `
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7
+            l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21
+            l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>
+        `,
+
+        document: `
+            <path d="M6 2h8l5 5v15H6z"/>
+            <path d="M14 2v6h5"/>
+            <path d="M9 12h7M9 16h7M9 19h5"/>
+        `,
+
+        attachment: `
+            <path d="M8 13l7-7a3 3 0 0 1 4 4L9 20
+            a5 5 0 0 1-7-7L13 2"/>
+            <path d="M6 15l9-9"/>
+        `,
+
+        calendar: `
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M7 2v6M17 2v6M3 10h18"/>
+            <path d="M7 14h2M12 14h2M17 14h1"/>
+            <path d="M7 18h2M12 18h2M17 18h1"/>
+        `,
+
+        moon: `
+            <path d="M21 13A9 9 0 1 1 11 3
+            a7 7 0 0 0 10 10z"/>
+        `
+    };
+
+    function icon(name) {
+
+        return `
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                ${icons[name] || ""}
+            </svg>
+        `;
     }
 
-    .mail-intro {
-        gap: 7px;
-        margin-left: 2px;
-        margin-right: 2px;
+    function paw(className = "mail-decor-paw") {
+
+        return `
+            <img
+                class="${className}"
+                src="${decorPath}mail_paw.png"
+                alt=""
+            >
+        `;
     }
 
-    .mail-decor-paw {
-        width: 25px;
-        height: 25px;
+    /* ===== ОТКРЫТИЕ ПОЧТЫ ===== */
+
+    function open(container, character) {
+
+        if (!container) return;
+
+        if (
+            character !== "Котёнок" &&
+            character !== "Кошечка"
+        ) {
+            container.textContent =
+                "Сначала выбери своего персонажа ♡";
+            return;
+        }
+
+        if (sender !== character) {
+
+            draft = createEmptyDraft();
+            selectedEnvelope = 0;
+            clearPhoto();
+        }
+
+        root = container;
+
+        sender = character;
+
+        recipient = sender === "Котёнок"
+            ? "Кошечка"
+            : "Котёнок";
+
+        activeTab = "compose";
+
+        render();
     }
 
-    .mail-navigation {
-        gap: 7px;
+    /* ===== ОСНОВНАЯ СТРАНИЦА ===== */
+
+    function render() {
+
+        if (!root) return;
+
+        root.innerHTML = `
+            <div class="mail-page">
+
+                <div class="mail-banner">
+                    <img
+                        src="${imagePath}mail_desk.png"
+                        alt="Наш уютный письменный столик"
+                    >
+                </div>
+
+                <h2 class="mail-title">
+                    ♡ Наша маленькая почта ♡
+                </h2>
+
+                <div class="mail-ribbon">
+                    <img
+                        src="${decorPath}mail_bow.png"
+                        alt=""
+                    >
+                </div>
+
+                <div class="mail-intro">
+
+                    ${paw()}
+
+                    <p>
+                        Даже когда мы далеко,
+                        наши письма всегда находят
+                        дорогу друг к другу. ♡
+                    </p>
+
+                    ${paw()}
+
+                </div>
+
+                <nav
+                    class="mail-navigation"
+                    aria-label="Разделы почты"
+                >
+
+                    ${tabButton(
+                        "compose",
+                        "feather",
+                        "Написать письмо"
+                    )}
+
+                    ${tabButton(
+                        "inbox",
+                        "inbox",
+                        "Входящие"
+                    )}
+
+                    ${tabButton(
+                        "sent",
+                        "plane",
+                        "Отправленные"
+                    )}
+
+                    ${tabButton(
+                        "favorites",
+                        "heart",
+                        "Любимые"
+                    )}
+
+                    ${tabButton(
+                        "drafts",
+                        "document",
+                        "Черновики"
+                    )}
+
+                </nav>
+
+                <div class="mail-divider">
+                    ${paw()}
+                </div>
+
+                <div id="mail-tab-content"></div>
+
+                ${renderQuickActions()}
+
+                <div
+                    id="mail-notice"
+                    class="mail-notice"
+                    role="status"
+                    hidden
+                ></div>
+
+            </div>
+        `;
+
+        root.querySelectorAll(".mail-tab")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+                    switchTab(button.dataset.tab);
+                });
+            });
+
+        root.querySelectorAll(".mail-quick-button")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+                    quickAction(button.dataset.action);
+                });
+            });
+
+        renderTab();
     }
 
-    .mail-tab {
-        flex-basis: calc((100% - 14px) / 3);
-        gap: 5px;
-        min-height: 52px;
-        padding: 8px 4px;
-        border-radius: 15px;
+    /* ===== КНОПКИ НАВИГАЦИИ ===== */
+
+    function tabButton(id, iconName, title) {
+
+        const isActive = activeTab === id;
+
+        return `
+            <button
+                type="button"
+                class="mail-tab ${isActive ? "active" : ""}"
+                data-tab="${id}"
+                aria-pressed="${isActive}"
+            >
+
+                <span class="mail-tab-icon">
+                    ${icon(iconName)}
+                </span>
+
+                <span>${title}</span>
+
+                ${id === "inbox" ? `
+                    <span
+                        id="mail-unread-badge"
+                        class="mail-badge"
+                        hidden
+                    >0</span>
+                ` : ""}
+
+            </button>
+        `;
     }
 
-    .mail-tab-icon {
-        width: 20px;
-        font-size: 20px;
+    function switchTab(tab) {
+
+        saveEditorState();
+
+        activeTab = tab;
+
+        root.querySelectorAll(".mail-tab")
+            .forEach(button => {
+
+                const isActive =
+                    button.dataset.tab === tab;
+
+                button.classList.toggle(
+                    "active",
+                    isActive
+                );
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(isActive)
+                );
+            });
+
+        hideNotice();
+
+        renderTab();
     }
 
-    .mail-panel {
-        padding: 9px;
-        border-radius: 19px;
+    /* ===== СОДЕРЖИМОЕ ВКЛАДОК ===== */
+
+    function renderTab() {
+
+        const content =
+            root.querySelector("#mail-tab-content");
+
+        if (!content) return;
+
+        switch (activeTab) {
+
+            case "compose":
+
+                content.innerHTML = renderComposer();
+
+                bindComposer();
+
+                break;
+
+            case "inbox":
+
+                content.innerHTML = renderEmpty(
+                    "inbox",
+                    "Входящие письма",
+                    "Здесь будут появляться письма от твоей второй половинки. ♡"
+                );
+
+                break;
+
+            case "sent":
+
+                content.innerHTML = renderEmpty(
+                    "plane",
+                    "Отправленные письма",
+                    "Здесь будут храниться отправленные тобой письма. ♡"
+                );
+
+                break;
+
+            case "favorites":
+
+                content.innerHTML = renderEmpty(
+                    "heart",
+                    "Любимые письма",
+                    "Здесь поселятся самые дорогие сердцу письма. ♡"
+                );
+
+                break;
+
+            case "drafts":
+
+                renderDrafts(content);
+
+                break;
+        }
     }
 
-    .mail-editor {
-        padding: 8px;
+    /* ===== РЕДАКТОР ПИСЬМА ===== */
+
+    function renderComposer() {
+
+        return `
+            <section class="mail-panel">
+
+                <h3 class="mail-panel-title">
+                    ${icon("feather")}
+                    Написать письмо
+                </h3>
+
+                <div class="mail-editor">
+
+                    <div class="mail-addresses">
+
+                        <div class="mail-address">
+                            <span>От:</span>
+
+                            <span class="mail-address-value">
+                                ${sender} ♡
+                            </span>
+                        </div>
+
+                        <div class="mail-address">
+                            <span>Кому:</span>
+
+                            <span class="mail-address-value">
+                                ${recipient} ♡
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <input
+                        id="mail-subject"
+                        class="mail-input"
+                        type="text"
+                        placeholder="Тема письма..."
+                        aria-label="Тема письма"
+                        maxlength="150"
+                        autocomplete="off"
+                    >
+
+                    <div class="mail-textarea-wrap">
+
+                        <textarea
+                            id="mail-message"
+                            class="mail-textarea"
+                            placeholder="Напиши своё письмо..."
+                            aria-label="Текст письма"
+                            maxlength="20000"
+                        ></textarea>
+
+                        ${paw("mail-textarea-paw")}
+
+                    </div>
+
+                </div>
+
+                <h4 class="mail-envelope-title">
+                    Оформление письма
+                </h4>
+
+                <div class="mail-envelopes">
+
+                    ${envelopes.map((item, index) => `
+                        <button
+                            type="button"
+                            class="mail-envelope ${
+                                selectedEnvelope === index
+                                    ? "selected"
+                                    : ""
+                            }"
+                            data-envelope="${index}"
+                            title="${item.name}"
+                            aria-label="${item.name}"
+                            aria-pressed="${
+                                selectedEnvelope === index
+                            }"
+                        >
+
+                            <img
+                                src="${envelopePath}${item.file}"
+                                alt="${item.name}"
+                            >
+
+                        </button>
+                    `).join("")}
+
+                </div>
+
+                <div class="mail-options">
+
+                    <button
+                        type="button"
+                        id="mail-attach-button"
+                        class="mail-option"
+                    >
+
+                        <span class="mail-option-icon">
+                            ${icon("attachment")}
+                        </span>
+
+                        <span>
+                            Прикрепить<br>фото
+                        </span>
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="mail-future-button"
+                        class="mail-option"
+                        aria-pressed="${draft.future}"
+                    >
+
+                        <span class="mail-option-icon">
+                            ${icon("calendar")}
+                        </span>
+
+                        <span>
+                            Письмо<br>в будущее
+                        </span>
+
+                    </button>
+
+                    <label class="mail-option">
+
+                        <span class="mail-option-icon">
+                            ${icon("moon")}
+                        </span>
+
+                        <span>
+                            Письмо<br>перед сном
+                        </span>
+
+                        <span class="mail-switch">
+
+                            <input
+                                type="checkbox"
+                                id="mail-bedtime"
+                                aria-label="Письмо перед сном"
+                            >
+
+                            <span class="mail-switch-track">
+                            </span>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <input
+                    type="file"
+                    id="mail-photo"
+                    accept="image/*"
+                    hidden
+                >
+
+                <div
+                    id="mail-photo-preview"
+                    class="mail-extra"
+                    hidden
+                >
+
+                    <p>Фотография к письму ♡</p>
+
+                    <img
+                        id="mail-preview-image"
+                        class="mail-attachment-preview"
+                        alt="Предварительный просмотр фотографии"
+                    >
+
+                    <button
+                        type="button"
+                        id="mail-remove-photo"
+                        class="mail-option"
+                    >
+                        Убрать фотографию
+                    </button>
+
+                </div>
+
+                <div
+                    id="mail-future-fields"
+                    class="mail-extra"
+                    hidden
+                >
+
+                    <label for="mail-future-date">
+                        Когда открыть это письмо? ♡
+                    </label>
+
+                    <input
+                        type="datetime-local"
+                        id="mail-future-date"
+                        class="mail-input"
+                    >
+
+                    <p>
+                        Дата и время по Оренбургу.
+                    </p>
+
+                </div>
+
+                <div class="mail-send-row">
+
+                    ${paw()}
+
+                    <button
+                        type="button"
+                        id="mail-send"
+                        class="mail-send-button"
+                    >
+
+                        ${icon("plane")}
+
+                        <span>
+                            Отправить с любовью ♡
+                        </span>
+
+                    </button>
+
+                    ${paw()}
+
+                </div>
+
+                <div
+                    id="mail-editor-notice"
+                    class="mail-notice"
+                    role="status"
+                    hidden
+                ></div>
+
+            </section>
+        `;
     }
 
-    .mail-addresses {
-        gap: 6px;
+    /* ===== РАБОТА РЕДАКТОРА ===== */
+
+    function bindComposer() {
+
+        const subject =
+            root.querySelector("#mail-subject");
+
+        const message =
+            root.querySelector("#mail-message");
+
+        const bedtime =
+            root.querySelector("#mail-bedtime");
+
+        const futureDate =
+            root.querySelector("#mail-future-date");
+
+        subject.value = draft.subject;
+        message.value = draft.message;
+        bedtime.checked = draft.bedtime;
+        futureDate.value = draft.date;
+
+        subject.addEventListener(
+            "input",
+            saveEditorState
+        );
+
+        message.addEventListener(
+            "input",
+            saveEditorState
+        );
+
+        bedtime.addEventListener(
+            "change",
+            saveEditorState
+        );
+
+        futureDate.addEventListener(
+            "change",
+            saveEditorState
+        );
+
+        root.querySelectorAll(".mail-envelope")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    selectEnvelope(
+                        Number(button.dataset.envelope)
+                    );
+                });
+            });
+
+        root.querySelector("#mail-attach-button")
+            .addEventListener("click", () => {
+
+                root.querySelector("#mail-photo")
+                    .click();
+            });
+
+        root.querySelector("#mail-photo")
+            .addEventListener("change", handlePhoto);
+
+        root.querySelector("#mail-remove-photo")
+            .addEventListener("click", () => {
+
+                clearPhoto();
+                updatePhotoPreview();
+            });
+
+        root.querySelector("#mail-future-button")
+            .addEventListener("click", () => {
+
+                draft.future = !draft.future;
+
+                updateFutureFields();
+            });
+
+        root.querySelector("#mail-send")
+            .addEventListener("click", sendLetter);
+
+        updateFutureFields();
+        updatePhotoPreview();
     }
 
-    .mail-address {
-        gap: 4px;
-        font-size: 13px;
+    /* ===== ВЫБОР КОНВЕРТА ===== */
+
+    function selectEnvelope(index) {
+
+        if (!envelopes[index]) return;
+
+        selectedEnvelope = index;
+
+        root.querySelectorAll(".mail-envelope")
+            .forEach(button => {
+
+                const isSelected =
+                    Number(button.dataset.envelope) === index;
+
+                button.classList.toggle(
+                    "selected",
+                    isSelected
+                );
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(isSelected)
+                );
+            });
     }
 
-    .mail-address-value {
-        font-size: 13px;
-        padding: 8px 3px;
+    /* ===== ПРИКРЕПЛЕНИЕ ФОТО ===== */
+
+    function handlePhoto(event) {
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+
+            showEditorNotice(
+                "Пожалуйста, выбери изображение ♡"
+            );
+
+            event.target.value = "";
+
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+
+            showEditorNotice(
+                "Выбери фотографию размером до 10 МБ ♡"
+            );
+
+            event.target.value = "";
+
+            return;
+        }
+
+        clearPhoto();
+
+        photoFile = file;
+
+        photoUrl = URL.createObjectURL(file);
+
+        updatePhotoPreview();
+
+        hideEditorNotice();
     }
 
-    .mail-envelopes {
-        gap: 5px;
+    function clearPhoto() {
+
+        if (photoUrl) {
+            URL.revokeObjectURL(photoUrl);
+        }
+
+        photoUrl = null;
+        photoFile = null;
     }
 
-    .mail-envelope {
-        padding: 3px;
-        border-radius: 10px;
+    function updatePhotoPreview() {
+
+        const preview =
+            root.querySelector("#mail-photo-preview");
+
+        const image =
+            root.querySelector("#mail-preview-image");
+
+        const input =
+            root.querySelector("#mail-photo");
+
+        const button =
+            root.querySelector("#mail-attach-button");
+
+        if (!preview || !image) return;
+
+        preview.hidden = !photoUrl;
+
+        if (photoUrl) {
+
+            image.src = photoUrl;
+
+        } else {
+
+            image.removeAttribute("src");
+
+            if (input) input.value = "";
+        }
+
+        if (button) {
+
+            button.classList.toggle(
+                "active",
+                Boolean(photoUrl)
+            );
+        }
     }
 
-    .mail-options {
-        gap: 5px;
-    }
+    /* ===== ПИСЬМО В БУДУЩЕЕ ===== */
 
-    .mail-option {
-        flex-direction: column;
-        min-height: 78px;
-        padding: 7px 3px;
-        border-radius: 14px;
-    }
+    function updateFutureFields() {
 
-    .mail-option-icon {
-        width: 22px;
-        height: 22px;
-    }
+        const fields =
+            root.querySelector("#mail-future-fields");
 
-    .mail-send-row {
-        gap: 7px;
-    }
+        const button =
+            root.querySelector("#mail-future-button");
 
-    .mail-quick-actions {
-        gap: 6px;
-    }
+        if (!fields || !button) return;
 
-    .mail-quick-button {
-        min-height: 95px;
-        border-radius: 18px;
-    }
+        fields.hidden = !draft.future;
 
-    .mail-quick-button img {
-        width: 36px;
-        height: 36px;
-    }
-}
+        button.classList.toggle(
+            "active",
+            draft.future
+        );
 
-/* ===== ОСОБЕННО УЗКИЕ ЭКРАНЫ ===== */
-
-@media (max-width: 360px) {
-
-    .mail-tab {
-        flex-direction: column;
-        font-size: 12px;
-    }
-
-    .mail-addresses {
-        grid-template-columns: 1fr;
-    }
-
-    .mail-send-row .mail-decor-paw {
-        width: 18px;
-        height: 18px;
-    }
-
-    .mail-send-button {
-        font-size: 15px;
-    }
-
-    .mail-quick-button {
-        font-size: 12px;
-    }
-}
-
-/* ===== КОМПЬЮТЕРНАЯ ВЕРСИЯ ===== */
-
-@media (min-width: 768px) {
-
-    .mail-page {
-        padding: 18px;
-    }
-
-    .mail-panel {
-        padding: 20px;
-    }
-
-    .mail-textarea {
-        min-height: 230px;
-    }
-
-    .mail-decor-paw {
-        width: 40px;
-        height: 40px;
-    }
-
-    .mail-envelope {
-        padding: 10px;
-    }
-
-    .mail-quick-button {
-        min-height: 125px;
-    }
-
-    .mail-quick-button img {
-        width: 52px;
-        height: 52px;
-    }
-}
-
-@media (hover: hover) {
-
-    .mail-tab:hover,
-    .mail-option:hover,
-    .mail-quick-button:hover {
-        background: #fce4f4;
-        border-color: #dca3cc;
-    }
-
-    .mail-envelope:hover {
-        border-color: #d18bbd;
-    }
-
-    .mail-send-button:hover:not(:disabled) {
-        background: linear-gradient(
-            180deg,
-            #ff83b5,
-            #cf518e
+        button.setAttribute(
+            "aria-pressed",
+            String(draft.future)
         );
     }
-}
 
-/* ===== КОНЕЦ ОФОРМЛЕНИЯ ПОЧТЫ ===== */
+    /* ===== ВРЕМЕННЫЙ ЧЕРНОВИК ===== */
+
+    function saveEditorState() {
+
+        if (!root) return;
+
+        const subject =
+            root.querySelector("#mail-subject");
+
+        const message =
+            root.querySelector("#mail-message");
+
+        const bedtime =
+            root.querySelector("#mail-bedtime");
+
+        const date =
+            root.querySelector("#mail-future-date");
+
+        if (subject) draft.subject = subject.value;
+        if (message) draft.message = message.value;
+        if (bedtime) draft.bedtime = bedtime.checked;
+        if (date) draft.date = date.value;
+    }
+
+    function renderDrafts(content) {
+
+        const hasDraft =
+            draft.subject.trim() ||
+            draft.message.trim() ||
+            photoFile;
+
+        if (!hasDraft) {
+
+            content.innerHTML = renderEmpty(
+                "document",
+                "Черновики",
+                "Здесь будут ждать своего часа незаконченные письма. ♡"
+            );
+
+            return;
+        }
+
+        content.innerHTML = `
+            <section class="mail-panel">
+
+                <h3 class="mail-panel-title">
+                    ${icon("document")}
+                    Черновики
+                </h3>
+
+                <div class="mail-letter-list">
+
+                    <button
+                        type="button"
+                        id="mail-open-draft"
+                        class="mail-letter-card"
+                        style="width:100%;color:inherit"
+                    >
+
+                        <img
+                            src="${envelopePath}${
+                                envelopes[selectedEnvelope].file
+                            }"
+                            alt="Конверт черновика"
+                        >
+
+                        <div class="mail-letter-info">
+
+                            <p
+                                id="mail-draft-title"
+                                class="mail-letter-subject"
+                            ></p>
+
+                            <p class="mail-letter-date">
+                                Продолжить письмо ♡
+                            </p>
+
+                        </div>
+
+                    </button>
+
+                </div>
+
+                <p class="mail-notice">
+                    Пока черновик хранится только
+                    до обновления страницы.
+                </p>
+
+            </section>
+        `;
+
+        content.querySelector("#mail-draft-title")
+            .textContent =
+                draft.subject.trim() ||
+                "Письмо без темы";
+
+        content.querySelector("#mail-open-draft")
+            .addEventListener("click", () => {
+
+                switchTab("compose");
+            });
+    }
+
+    /* ===== ПУСТЫЕ ПОЧТОВЫЕ ВКЛАДКИ ===== */
+
+    function renderEmpty(iconName, title, text) {
+
+        return `
+            <section class="mail-panel">
+
+                <h3 class="mail-panel-title">
+                    ${icon(iconName)}
+                    ${title}
+                </h3>
+
+                <div class="mail-empty">
+
+                    <img
+                        src="${decorPath}mail_paw.png"
+                        alt=""
+                    >
+
+                    <p>${text}</p>
+
+                </div>
+
+            </section>
+        `;
+    }
+
+    /* ===== ОТПРАВКА ПИСЬМА ===== */
+
+    function sendLetter() {
+
+        saveEditorState();
+
+        if (!draft.message.trim() && !photoFile) {
+
+            showEditorNotice(
+                "Напиши хотя бы несколько нежных слов или прикрепи фотографию. ♡"
+            );
+
+            return;
+        }
+
+        if (draft.future) {
+
+            if (!draft.date) {
+
+                showEditorNotice(
+                    "Выбери дату и время для письма в будущее. ♡"
+                );
+
+                return;
+            }
+
+            const deliveryTime =
+                new Date(draft.date + ":00+05:00");
+
+            if (
+                !Number.isFinite(deliveryTime.getTime()) ||
+                deliveryTime.getTime() <= Date.now()
+            ) {
+
+                showEditorNotice(
+                    "Выбери дату и время в будущем. ♡"
+                );
+
+                return;
+            }
+        }
+
+        showEditorNotice(
+            "Письмо подготовлено ♡ Настоящая отправка станет доступна после подключения нашей защищённой почты. Пока письмо не отправлено."
+        );
+    }
+
+    /* ===== БЫСТРЫЕ ЗНАКИ ВНИМАНИЯ ===== */
+
+    function renderQuickActions() {
+
+        return `
+            <section class="mail-panel">
+
+                <h3 class="mail-quick-title">
+                    Быстрые знаки внимания ♡
+                </h3>
+
+                <div class="mail-quick-actions">
+
+                    <button
+                        type="button"
+                        class="mail-quick-button"
+                        data-action="kiss"
+                    >
+
+                        <img
+                            src="${decorPath}mail_kiss.png"
+                            alt=""
+                        >
+
+                        <span>
+                            Воздушный<br>поцелуй ♡
+                        </span>
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="mail-quick-button"
+                        data-action="hug"
+                    >
+
+                        <img
+                            src="${decorPath}mail_hug.png"
+                            alt=""
+                        >
+
+                        <span>
+                            Обнимашки ♡
+                        </span>
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="mail-quick-button"
+                        data-action="miss"
+                    >
+
+                        <img
+                            src="${decorPath}mail_miss_you.png"
+                            alt=""
+                        >
+
+                        <span>
+                            Скучаю ♡
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </section>
+        `;
+    }
+
+    function quickAction(action) {
+
+        const messages = {
+
+            kiss: "Воздушный поцелуй 💋",
+
+            hug: "Нежные обнимашки ♡",
+
+            miss: "Очень скучаю по тебе 🐾"
+        };
+
+        if (!messages[action]) return;
+
+        showNotice(
+            messages[action] +
+            " — пока это предварительный просмотр. " +
+            "Отправка станет доступна после подключения почты."
+        );
+    }
+
+    /* ===== СЛУЖЕБНЫЕ СООБЩЕНИЯ ===== */
+
+    function showNotice(message) {
+
+        const notice =
+            root.querySelector("#mail-notice");
+
+        if (!notice) return;
+
+        notice.textContent = message;
+        notice.hidden = false;
+    }
+
+    function hideNotice() {
+
+        const notice =
+            root.querySelector("#mail-notice");
+
+        if (notice) notice.hidden = true;
+    }
+
+    function showEditorNotice(message) {
+
+        const notice =
+            root.querySelector("#mail-editor-notice");
+
+        if (!notice) return;
+
+        notice.textContent = message;
+        notice.hidden = false;
+    }
+
+    function hideEditorNotice() {
+
+        const notice =
+            root.querySelector("#mail-editor-notice");
+
+        if (notice) notice.hidden = true;
+    }
+
+    /* ===== ПУБЛИЧНЫЙ ИНТЕРФЕЙС ===== */
+
+    return {
+        open
+    };
+
+})();
+
+/* ===== КОНЕЦ ПРОГРАММНОГО МОДУЛЯ ===== */
