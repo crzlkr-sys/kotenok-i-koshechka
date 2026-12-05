@@ -1,105 +1,167 @@
-<!DOCTYPE html><html lang="ru"><head>
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>Котёнок & Кошечка 🎀</title>  <meta name="theme-color" content="#f9e8ef">
-  <meta name="description" content="Наш маленький сказочный мир для двоих">  <link rel="stylesheet" href="css/style.css?v=2">
-</head><body>  <main id="app"><header class="welcome-header">
-  <div class="top-decoration">✿ ♡ ✿</div>
 
-  <p class="eyebrow">НАШ МАЛЕНЬКИЙ МИР</p>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
 
-  <h1>Котёнок & Кошечка</h1>
+  <title>Котёнок & Кошечка 🎀</title>
 
-  <p class="welcome-text">
-    Место, где всегда есть любовь,
-    тепло и немного волшебства.
-  </p>
-</header>
+  <meta
+    name="theme-color"
+    content="#f9e8ef">
 
-<section class="storybook">
+  <meta
+    name="description"
+    content="Наш маленький сказочный мир для двоих">
 
-  <div class="storybook-label">
-    <span>🏡</span>
-    Наш уютный домик
-    <span>♡</span>
-  </div>
+  <!-- Основное оформление сайта -->
 
-  <div class="house">
-    <img
-      src="images/02_spring_cottage.png"
-      alt="Наш весенний сказочный домик">
-  </div>
+  <link
+    rel="stylesheet"
+    href="css/style.css?v=2">
 
-  <div class="garden-decoration">
-    ✿　🌷　♡　🌸　✿
-  </div>
+  <!-- Оформление нашей почты -->
 
-</section>
+  <link
+    rel="stylesheet"
+    href="css/mail.css?v=1">
 
-<section class="character-section">
+</head>
 
-  <h2>Кто сегодня дома?</h2>
+<body>
 
-  <p class="section-description">
-    Выбери своего маленького жителя
-  </p>
+  <main id="app">
 
-  <div class="characters">
+    <header class="welcome-header">
 
-    <button
-      class="character"
-      data-character="Котёнок"
-      onclick="selectCharacter('Котёнок')">
+      <div class="top-decoration">
+        ✿ ♡ ✿
+      </div>
 
-      <img
-        src="images/05_boy_kitten.png"
-        alt="Котёнок">
+      <p class="eyebrow">
+        НАШ МАЛЕНЬКИЙ МИР
+      </p>
 
-      <span class="character-name">Котёнок</span>
+      <h1>Котёнок & Кошечка</h1>
 
-      <span class="character-description">
-        Маленький хозяин домика
-      </span>
+      <p class="welcome-text">
+        Место, где всегда есть любовь,
+        тепло и немного волшебства.
+      </p>
 
-    </button>
+    </header>
 
-    <button
-      class="character"
-      data-character="Кошечка"
-      onclick="selectCharacter('Кошечка')">
+    <section class="storybook">
 
-      <img
-        src="images/06_girl_kitten.png"
-        alt="Кошечка">
+      <div class="storybook-label">
+        <span>🏡</span>
+        Наш уютный домик
+        <span>♡</span>
+      </div>
 
-      <span class="character-name">Кошечка</span>
+      <div class="house">
 
-      <span class="character-description">
-        Самая нежная жительница
-      </span>
+        <img
+          src="images/02_spring_cottage.png"
+          alt="Наш весенний сказочный домик">
 
-    </button>
+      </div>
 
-  </div>
+      <div class="garden-decoration">
+        ✿　🌷　♡　🌸　✿
+      </div>
 
-  <p id="welcome-message" class="welcome-message">
-    Мы тебя уже заждались ♡
-  </p>
+    </section>
 
-  <button
-    id="enter-button"
-    class="enter-button"
-    onclick="enterHome()"
-    disabled>
+    <section class="character-section">
 
-    ♡ Войти в наш домик ♡
+      <h2>Кто сегодня дома?</h2>
 
-  </button>
+      <p class="section-description">
+        Выбери своего маленького жителя
+      </p>
 
-</section>
+      <div class="characters">
 
-<footer class="page-footer">
-  Сделано с любовью для двоих ♡
-</footer>
+        <button
+          class="character"
+          data-character="Котёнок"
+          onclick="selectCharacter('Котёнок')">
 
-  </main>  <script src="js/script.js?v=6"></script></body>
+          <img
+            src="images/05_boy_kitten.png"
+            alt="Котёнок">
+
+          <span class="character-name">
+            Котёнок
+          </span>
+
+          <span class="character-description">
+            Маленький хозяин домика
+          </span>
+
+        </button>
+
+        <button
+          class="character"
+          data-character="Кошечка"
+          onclick="selectCharacter('Кошечка')">
+
+          <img
+            src="images/06_girl_kitten.png"
+            alt="Кошечка">
+
+          <span class="character-name">
+            Кошечка
+          </span>
+
+          <span class="character-description">
+            Самая нежная жительница
+          </span>
+
+        </button>
+
+      </div>
+
+      <p
+        id="welcome-message"
+        class="welcome-message">
+
+        Мы тебя уже заждались ♡
+
+      </p>
+
+      <button
+        id="enter-button"
+        class="enter-button"
+        onclick="enterHome()"
+        disabled>
+
+        ♡ Войти в наш домик ♡
+
+      </button>
+
+    </section>
+
+    <footer class="page-footer">
+      Сделано с любовью для двоих ♡
+    </footer>
+
+  </main>
+
+  <!-- Программный модуль нашей почты -->
+
+  <script src="js/mail.js?v=1"></script>
+
+  <!-- Основной программный модуль сайта -->
+
+  <script src="js/script.js?v=6"></script>
+
+</body>
+
 </html>
