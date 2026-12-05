@@ -1,8 +1,9 @@
+// ===== ВЫБОР ПЕРСОНАЖА =====
 
-// Выбранный персонаж
 let selectedCharacter = "";
 
-// Выбор персонажа
+const homeTimezone = "Asia/Yekaterinburg";
+
 function selectCharacter(name) {
   selectedCharacter = name;
 
@@ -30,16 +31,14 @@ function selectCharacter(name) {
   document.getElementById("enter-button").disabled = false;
 }
 
-// Вход во внутреннюю комнату
+
+// ===== ВХОД В НАШ ДОМИК =====
+
 function enterHome() {
+
   if (!selectedCharacter) return;
 
   localStorage.setItem("selectedCharacter", selectedCharacter);
-
-  const characterImage =
-    selectedCharacter === "Котёнок"
-      ? "images/05_boy_kitten.png"
-      : "images/06_girl_kitten.png";
 
   document.getElementById("app").innerHTML = `
     <div class="home-page">
@@ -55,14 +54,49 @@ function enterHome() {
         <div class="room-window">
           <img
             id="bedroom-image"
-            src="images/bedroom_spring.png"
+            src="images/${getSeason() === "winter"
+              ? "bedroom_winter_cloudy.png"
+              : "bedroom_spring.png"}"
             alt="Наша уютная спальня">
         </div>
 
-        <p id="weather-info">
-          Узнаём погоду за окном... ♡
-        </p>
-  
+        <div class="weather-card">
+
+          <div class="weather-title">
+            ♡ Погода за нашим окошком ♡
+          </div>
+
+          <div class="weather-city">
+            📍 Оренбург
+          </div>
+
+          <div id="weather-icon" class="weather-icon">
+            ☁️
+          </div>
+
+          <div id="weather-temperature" class="weather-temperature">
+            ...
+          </div>
+
+          <div id="weather-info" class="weather-description">
+            Узнаём погоду...
+          </div>
+
+          <div class="weather-clock">
+            🕰️ Местное время:
+            <span id="orenburg-time">--:--</span>
+          </div>
+
+          <a
+            class="weather-source"
+            href="https://open-meteo.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+            Источник: Open-Meteo
+          </a>
+
+        </div>
+
         <h2>Ты уже дома 💗</h2>
 
         <p>
@@ -116,20 +150,30 @@ function enterHome() {
 
     </div>
   `;
-  
+
+  updateClock();
   updateWeather();
+
 }
 
-// Открытие разделов
+
+// ===== ОТКРЫТИЕ РАЗДЕЛОВ =====
+
 function showSection(section) {
+
   const content = document.getElementById("room-content");
 
   const descriptions = {
     "Почта": "Здесь появится наша личная почта, где мы сможем писать друг другу письма 💌",
+
     "Воспоминания": "Здесь будут храниться наши фотографии и самые тёплые моменты 📖",
+
     "Наше будущее": "Здесь соберём наши мечты и общие планы 🌷",
+
     "Играем": "Здесь нас будут ждать маленькие игры для двоих 🎮",
+
     "Наш дом": "Здесь можно будет менять сезоны, погоду и украшения 🏡",
+
     "Отдых вместе": "Здесь появится наше уютное место для совместного отдыха ☁️"
   };
 
@@ -137,7 +181,9 @@ function showSection(section) {
 
   content.innerHTML = `
     <h2>${section} ♡</h2>
+
     <p>${descriptions[section]}</p>
+
     <button onclick="closeSection()">
       ← Вернуться в комнату
     </button>
@@ -147,63 +193,132 @@ function showSection(section) {
     behavior: "smooth",
     block: "center"
   });
+
 }
 
-// Закрытие раздела
+
+// ===== ЗАКРЫТИЕ РАЗДЕЛОВ =====
+
 function closeSection() {
+
   document.getElementById("room-content").innerHTML =
     "<p>Выбери, куда хочешь заглянуть ♡</p>";
+
 }
 
-// Возвращение на главный экран
+
+// ===== ВОЗВРАЩЕНИЕ НА ГЛАВНЫЙ ЭКРАН =====
+
 function returnHome() {
   location.reload();
 }
 
-// Автоматический выбор времени года
-function updateSeason() {
+
+// ===== ОПРЕДЕЛЕНИЕ ВРЕМЕНИ ГОДА =====
+
+function getSeason() {
+
   const month = Number(
     new Intl.DateTimeFormat("en-US", {
-      timeZone: "Asia/Yekaterinburg",
+      timeZone: homeTimezone,
       month: "numeric"
     }).format(new Date())
   );
 
-  let seasonImage;
-
   if (month === 12 || month <= 2) {
-    seasonImage = "01_winter_cottage.png";
-  } else if (month <= 5) {
-    seasonImage = "02_spring_cottage.png";
-  } else if (month <= 8) {
-    seasonImage = "03_summer_cottage.png";
-  } else {
-    seasonImage = "04_autumn_cottage.png";
+    return "winter";
   }
+
+  if (month <= 5) {
+    return "spring";
+  }
+
+  if (month <= 8) {
+    return "summer";
+  }
+
+  return "autumn";
+
+}
+
+
+// ===== АВТОМАТИЧЕСКАЯ СМЕНА СЕЗОНА ДОМИКА =====
+
+function updateSeason() {
+
+  const season = getSeason();
+
+  const seasonImages = {
+    winter: "01_winter_cottage.png",
+    spring: "02_spring_cottage.png",
+    summer: "03_summer_cottage.png",
+    autumn: "04_autumn_cottage.png"
+  };
+
+  const seasonNames = {
+    winter: "Наш зимний сказочный домик",
+    spring: "Наш весенний сказочный домик",
+    summer: "Наш летний сказочный домик",
+    autumn: "Наш осенний сказочный домик"
+  };
 
   const houseImage = document.querySelector(".house img");
 
   if (houseImage) {
-    houseImage.src = "images/" + seasonImage;
-    houseImage.alt = "Наш сказочный домик";
+
+    houseImage.src = "images/" + seasonImages[season];
+
+    houseImage.alt = seasonNames[season];
+
   }
+
 }
 
-// Определяем сезон при открытии сайта
-updateSeason();
 
-// Получение текущей погоды Оренбурга
+// ===== ЧАСЫ ОРЕНБУРГА =====
+
+function updateClock() {
+
+  const clock = document.getElementById("orenburg-time");
+
+  if (!clock) return;
+
+  clock.textContent = new Intl.DateTimeFormat("ru-RU", {
+    timeZone: homeTimezone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).format(new Date());
+
+}
+
+
+// ===== ПОГОДА ОРЕНБУРГА =====
+
 async function updateWeather() {
 
+  updateClock();
+
   const bedroom = document.getElementById("bedroom-image");
+
   const weatherInfo = document.getElementById("weather-info");
 
-  if (!bedroom || !weatherInfo) return;
+  const weatherIcon = document.getElementById("weather-icon");
+
+  const weatherTemperature =
+    document.getElementById("weather-temperature");
+
+  if (
+    !bedroom ||
+    !weatherInfo ||
+    !weatherIcon ||
+    !weatherTemperature
+  ) return;
 
   try {
 
     const response = await fetch(
-      "https://api.open-meteo.com/v1/forecast?latitude=51.77&longitude=55.10&current=temperature_2m,weather_code,wind_speed_10m&timezone=Asia%2FYekaterinburg"
+      "https://api.open-meteo.com/v1/forecast?latitude=51.77&longitude=55.10&current=temperature_2m,weather_code,wind_speed_10m,is_day&timezone=Asia%2FYekaterinburg"
     );
 
     if (!response.ok) {
@@ -213,71 +328,155 @@ async function updateWeather() {
     const data = await response.json();
 
     const temperature = data.current.temperature_2m;
+
     const weatherCode = data.current.weather_code;
+
     const windSpeed = data.current.wind_speed_10m;
 
-    const month = Number(
-      new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Yekaterinburg",
-        month: "numeric"
-      }).format(new Date())
-    );
+    const isDay = data.current.is_day === 1;
 
-    const isWinter = month === 12 || month <= 2;
+    const season = getSeason();
+
+    const isSnow =
+      [71, 73, 75, 77, 85, 86].includes(weatherCode);
+
+    const isClear =
+      [0, 1].includes(weatherCode);
+
+    const isBlizzard =
+      isSnow && windSpeed >= 40;
 
     let image = "bedroom_spring.png";
-    let description = "☁️ Облачно";
 
-    const isSnow = [71, 73, 75, 77, 85, 86].includes(weatherCode);
+    let icon = "☁️";
 
-    if (weatherCode === 0 || weatherCode === 1) {
-      description = "☀️ Ясно";
+    let description = "Облачно";
+
+
+    // ===== ОПРЕДЕЛЕНИЕ ПОГОДЫ =====
+
+    if (isClear) {
+
+      icon = isDay ? "☀️" : "🌙";
+
+      description = isDay ? "Ясно" : "Ясная ночь";
+
+    } else if (isBlizzard) {
+
+      icon = "🌨️";
+
+      description = "Снег и сильный ветер";
+
     } else if (isSnow) {
-      description = "❄️ Снег";
+
+      icon = "❄️";
+
+      description = "Снегопад";
+
     } else if ([45, 48].includes(weatherCode)) {
-      description = "🌫️ Туман";
-    } else if (weatherCode >= 95) {
-      description = "⛈️ Гроза";
+
+      icon = "🌫️";
+
+      description = "Туман";
+
+    } else if ([95, 96, 99].includes(weatherCode)) {
+
+      icon = "⛈️";
+
+      description = "Гроза";
+
     } else if (
-      [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(weatherCode)
+      [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82]
+        .includes(weatherCode)
     ) {
-      description = "🌧️ Осадки";
+
+      icon = "🌧️";
+
+      description = "Осадки";
+
+    } else {
+
+      icon = "☁️";
+
+      description = isDay
+        ? "Облачно"
+        : "Облачная ночь";
+
     }
 
-    if (isWinter) {
 
-      image = "bedroom_winter_cloudy.png";
+    // ===== ЗИМНИЕ ИЗОБРАЖЕНИЯ =====
 
-      if (weatherCode === 0 || weatherCode === 1) {
+    if (season === "winter") {
 
-        image = "bedroom_winter_sunny.png";
+      // Дневная погода
 
-      } else if (isSnow && windSpeed >= 40) {
+      if (isDay) {
 
-        image = "bedroom_winter_blizzard.png";
-        description = "🌨️ Снег и сильный ветер";
+        if (isClear) {
 
-      } else if (isSnow) {
+          image = "bedroom_winter_sunny.png";
 
-        image = "bedroom_snow.png";
+        } else if (isBlizzard) {
+
+          image = "bedroom_winter_blizzard.png";
+
+        } else if (isSnow) {
+
+          image = "bedroom_snow.png";
+
+        } else {
+
+          image = "bedroom_winter_cloudy.png";
+
+        }
+
+      } else {
+
+        // Ночная погода
+
+        if (isClear) {
+
+          image = "bedroom_winter_night_clear.png";
+
+        } else if (isBlizzard) {
+
+          image = "bedroom_winter_night_blizzard.png";
+
+        } else if (isSnow) {
+
+          image = "bedroom_winter_night_snow.png";
+
+        } else {
+
+          image = "bedroom_winter_night_cloudy.png";
+
+        }
 
       }
 
     }
 
-    bedroom.src = "images/" + image;
 
-    weatherInfo.textContent =
-      "Оренбург · " +
-      description +
-      " · " +
-      Math.round(temperature) +
-      "°C · Open-Meteo";
+    // ===== ОБНОВЛЕНИЕ СПАЛЬНИ И КАРТОЧКИ =====
+
+    const imagePath = "images/" + image;
+
+    if (bedroom.getAttribute("src") !== imagePath) {
+      bedroom.src = imagePath;
+    }
+
+    weatherIcon.textContent = icon;
+
+    weatherTemperature.textContent =
+      Math.round(temperature) + "°C";
+
+    weatherInfo.textContent = description;
 
   } catch (error) {
 
     weatherInfo.textContent =
-      "Пока не удалось узнать погоду за окном ♡";
+      "Не удалось обновить погоду ♡";
 
     console.error(error);
 
@@ -285,5 +484,17 @@ async function updateWeather() {
 
 }
 
+
+// ===== АВТОМАТИЧЕСКОЕ ОБНОВЛЕНИЕ =====
+
+// Определяем сезон при открытии сайта
+updateSeason();
+
+// Обновляем часы каждую секунду
+setInterval(updateClock, 1000);
+
 // Обновляем погоду каждые 30 минут
 setInterval(updateWeather, 30 * 60 * 1000);
+
+// Проверяем смену сезона каждые 30 минут
+setInterval(updateSeason, 30 * 60 * 1000);
