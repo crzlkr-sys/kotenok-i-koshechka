@@ -1,1 +1,134 @@
 <!-- Наша маленькая почта -->
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="theme-color"
+    content="#fff3fa">
+
+  <meta
+    name="description"
+    content="Наша маленькая почта для Котёнка и Кошечки">
+
+  <title>Наша маленькая почта 💌</title>
+
+  <!-- Независимое оформление почты -->
+
+  <link
+    rel="stylesheet"
+    href="../css/mail.css?v=2">
+
+</head>
+
+<body class="mail-body">
+
+  <main class="mail-shell">
+
+    <!-- Основное содержимое почты -->
+
+    <div id="mail-container"></div>
+
+    <!-- Возвращение в уютную комнатку -->
+
+    <div class="mail-return">
+
+      <button
+        type="button"
+        class="mail-return-button"
+        onclick="returnToRoom()">
+
+        ← Вернуться в комнатку ♡
+
+      </button>
+
+    </div>
+
+    <!-- Подпись -->
+
+    <footer class="mail-footer">
+
+      Сделано с любовью для двоих ♡
+
+    </footer>
+
+  </main>
+
+  <!-- Программный модуль почты -->
+
+  <script src="../js/mail.js?v=2"></script>
+
+  <script>
+
+    // ===== ВОЗВРАЩЕНИЕ В КОМНАТКУ =====
+
+    function returnToRoom() {
+
+      window.location.href = "../index.html?room=1";
+
+    }
+
+
+    // ===== ОТКРЫТИЕ ПОЧТЫ =====
+
+    function initializeMail() {
+
+      const character =
+        localStorage.getItem("selectedCharacter");
+
+      const container =
+        document.getElementById("mail-container");
+
+
+      // Проверяем выбранного персонажа
+
+      if (
+        character !== "Котёнок" &&
+        character !== "Кошечка"
+      ) {
+
+        window.location.replace("../index.html");
+
+        return;
+
+      }
+
+
+      // Проверяем загрузку почтового модуля
+
+      if (
+        typeof LittleMail === "undefined" ||
+        typeof LittleMail.open !== "function"
+      ) {
+
+        container.textContent =
+          "Не удалось открыть нашу почту. Попробуй обновить страницу ♡";
+
+        return;
+
+      }
+
+
+      // Открываем почту
+
+      LittleMail.open(container, character);
+
+    }
+
+
+    // ===== ЗАПУСК СТРАНИЦЫ =====
+
+    initializeMail();
+
+  </script>
+
+</body>
+
+</html>
