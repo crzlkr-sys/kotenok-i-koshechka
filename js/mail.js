@@ -5,7 +5,7 @@
 
 const LittleMail = (() => {
 
-    const imagePath = "images/mail/";
+    const imagePath = "../images/mail/";
     const decorPath = imagePath + "decorations/";
     const envelopePath = imagePath + "envelopes/";
 
