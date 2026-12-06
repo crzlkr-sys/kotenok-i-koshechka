@@ -96,9 +96,14 @@
   <script src="../js/supabase.js?v=1"></script>
 
 
+  <!-- ===== МОДУЛЬ РАБОТЫ С ПИСЬМАМИ ===== -->
+
+  <script src="../js/mail-api.js?v=1"></script>
+
+
   <!-- ===== ПРОГРАММНЫЙ МОДУЛЬ ПОЧТЫ ===== -->
 
-  <script src="../js/mail.js?v=2"></script>
+  <script src="../js/mail.js?v=3"></script>
 
 
   <!-- ===== ЗАЩИЩЁННАЯ АВТОРИЗАЦИЯ ===== -->
@@ -147,6 +152,21 @@
 
         container.textContent =
           "Не удалось подключиться к нашей почте. ♡";
+
+        return;
+
+      }
+
+
+      // Проверяем модуль работы с письмами
+
+      if (
+        typeof MailAPI === "undefined" ||
+        typeof MailAPI.sendLetter !== "function"
+      ) {
+
+        container.textContent =
+          "Не удалось загрузить модуль отправки писем. Попробуй обновить страницу. ♡";
 
         return;
 
