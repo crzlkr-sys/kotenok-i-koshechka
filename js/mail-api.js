@@ -1,7 +1,7 @@
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
    Работа с базой данных
-   Версия 1
+   Версия 2
    ========================================= */
 
 const MailAPI = (() => {
@@ -13,6 +13,19 @@ const MailAPI = (() => {
         "blue_snowflake",
         "night_moon"
     ];
+
+    const letterFields = `
+        id,
+        sender_id,
+        recipient_id,
+        subject,
+        message,
+        envelope,
+        photo_path,
+        is_bedtime,
+        deliver_at,
+        created_at
+    `;
 
 
     /* ===== ПОДКЛЮЧЕНИЕ К SUPABASE ===== */
@@ -30,7 +43,7 @@ const MailAPI = (() => {
     }
 
 
-    /* ===== ПРОВЕРКА АВТОРИЗАЦИИ ===== */
+    /* ===== ТЕКУЩИЙ ПРОФИЛЬ ===== */
 
     async function getCurrentProfile() {
 
@@ -78,7 +91,7 @@ const MailAPI = (() => {
     }
 
 
-    /* ===== ОПРЕДЕЛЕНИЕ ПОЛУЧАТЕЛЯ ===== */
+    /* ===== ПОЛУЧАТЕЛЬ ПИСЬМА ===== */
 
     async function getRecipient(profile) {
 
@@ -113,17 +126,16 @@ const MailAPI = (() => {
 
         const client = getClient();
 
-        const subject =
-            String(options.subject || "").trim();
+        const subject = String(
+            options.subject || ""
+        ).trim();
 
-        const message =
-            String(options.message || "").trim();
+        const message = String(
+            options.message || ""
+        ).trim();
 
         const envelope =
             options.envelope || "pink_heart";
-
-
-        // Проверяем содержимое письма
 
         if (!message) {
 
@@ -153,29 +165,24 @@ const MailAPI = (() => {
             );
         }
 
+        const sender = await getCurrentProfile();
 
-        // Определяем настоящего отправителя
-
-        const sender =
-            await getCurrentProfile();
-
-
-        // Определяем настоящего получателя
-
-        const recipient =
-            await getRecipient(sender);
-
-
-        // Сохраняем письмо в базе данных
+        const recipient = await getRecipient(sender);
 
         const { data, error } = await client
             .from("letters")
             .insert({
+
                 sender_id: sender.id,
+
                 recipient_id: recipient.id,
+
                 subject: subject,
+
                 message: message,
+
                 envelope: envelope
+
             })
             .select("id, created_at")
             .single();
@@ -196,29 +203,133 @@ const MailAPI = (() => {
     }
 
 
+    /* ===== ЛИЧНЫЕ СОСТОЯНИЯ ПИСЕМ ===== */
+
+    async function getLetterStates(
+        profile,
+        letterIds
+    ) {
+
+        if (!letterIds.length) {
+
+            return new Map();
+        }
+
+        const client = getClient();
+
+        const states = new Map();
+
+        // Загружаем состояния небольшими группами
+
+        const batchSize = 100;
+
+        for (
+            let index = 0;
+            index < letterIds.length;
+            index += batchSize
+        ) {
+
+            const batch = letterIds.slice(
+                index,
+                index + batchSize
+            );
+
+            const { data, error } = await client
+                .from("letter_states")
+                .select(`
+                    letter_id,
+                    read_at,
+                    is_favorite,
+                    is_deleted
+                `)
+                .eq("user_id", profile.id)
+                .in("letter_id", batch);
+
+            if (error) {
+
+                console.error(
+                    "Ошибка загрузки состояний:",
+                    error.code
+                );
+
+                throw new Error(
+                    "Не удалось загрузить состояния писем. ♡"
+                );
+            }
+
+            (data || []).forEach(state => {
+
+                states.set(
+                    state.letter_id,
+                    state
+                );
+            });
+        }
+
+        return states;
+    }
+
+
+    /* ===== ОБЪЕДИНЕНИЕ ПИСЕМ И СОСТОЯНИЙ ===== */
+
+    async function attachLetterStates(
+        letters,
+        profile
+    ) {
+
+        const letterIds = letters.map(
+            letter => letter.id
+        );
+
+        const states = await getLetterStates(
+            profile,
+            letterIds
+        );
+
+        return letters.map(letter => {
+
+            const state = states.get(letter.id);
+
+            const isIncoming =
+                letter.recipient_id === profile.id;
+
+            return {
+
+                ...letter,
+
+                read_at:
+                    state?.read_at || null,
+
+                is_read:
+                    !isIncoming ||
+                    Boolean(state?.read_at),
+
+                is_favorite:
+                    Boolean(state?.is_favorite),
+
+                is_deleted:
+                    Boolean(state?.is_deleted)
+
+            };
+
+        }).filter(letter => {
+
+            return !letter.is_deleted;
+        });
+    }
+
+
     /* ===== ВХОДЯЩИЕ ПИСЬМА ===== */
 
     async function getInbox() {
 
         const client = getClient();
 
-        const profile =
-            await getCurrentProfile();
+        const profile = await getCurrentProfile();
 
         const { data, error } = await client
             .from("letters")
-            .select(`
-                id,
-                sender_id,
-                recipient_id,
-                subject,
-                message,
-                envelope,
-                photo_path,
-                is_bedtime,
-                deliver_at,
-                created_at
-            `)
+            .select(letterFields)
             .eq("recipient_id", profile.id)
             .order("created_at", {
                 ascending: false
@@ -231,7 +342,10 @@ const MailAPI = (() => {
             );
         }
 
-        return data || [];
+        return attachLetterStates(
+            data || [],
+            profile
+        );
     }
 
 
@@ -241,23 +355,11 @@ const MailAPI = (() => {
 
         const client = getClient();
 
-        const profile =
-            await getCurrentProfile();
+        const profile = await getCurrentProfile();
 
         const { data, error } = await client
             .from("letters")
-            .select(`
-                id,
-                sender_id,
-                recipient_id,
-                subject,
-                message,
-                envelope,
-                photo_path,
-                is_bedtime,
-                deliver_at,
-                created_at
-            `)
+            .select(letterFields)
             .eq("sender_id", profile.id)
             .order("created_at", {
                 ascending: false
@@ -270,32 +372,24 @@ const MailAPI = (() => {
             );
         }
 
-        return data || [];
+        return attachLetterStates(
+            data || [],
+            profile
+        );
     }
 
 
-    /* ===== ОТКРЫТИЕ ПИСЬМА ===== */
+    /* ===== ОТДЕЛЬНОЕ ПИСЬМО ===== */
 
     async function getLetter(letterId) {
 
         const client = getClient();
 
-        await getCurrentProfile();
+        const profile = await getCurrentProfile();
 
         const { data, error } = await client
             .from("letters")
-            .select(`
-                id,
-                sender_id,
-                recipient_id,
-                subject,
-                message,
-                envelope,
-                photo_path,
-                is_bedtime,
-                deliver_at,
-                created_at
-            `)
+            .select(letterFields)
             .eq("id", letterId)
             .single();
 
@@ -306,23 +400,195 @@ const MailAPI = (() => {
             );
         }
 
-        return data;
+        const letters = await attachLetterStates(
+            [data],
+            profile
+        );
+
+        if (!letters.length) {
+
+            throw new Error(
+                "Это письмо больше недоступно. ♡"
+            );
+        }
+
+        return letters[0];
+    }
+
+
+    /* ===== ОТМЕТКА О ПРОЧТЕНИИ ===== */
+
+    async function markAsRead(letterId) {
+
+        const client = getClient();
+
+        const profile = await getCurrentProfile();
+
+        // Проверяем, что письмо действительно
+        // адресовано текущему пользователю
+
+        const { data: letter, error: letterError } =
+            await client
+                .from("letters")
+                .select("id, recipient_id")
+                .eq("id", letterId)
+                .eq("recipient_id", profile.id)
+                .single();
+
+        if (letterError || !letter) {
+
+            throw new Error(
+                "Не удалось отметить письмо прочитанным. ♡"
+            );
+        }
+
+
+        // Проверяем существующее состояние
+
+        const {
+            data: state,
+            error: stateError
+        } = await client
+            .from("letter_states")
+            .select("letter_id, read_at")
+            .eq("letter_id", letterId)
+            .eq("user_id", profile.id)
+            .maybeSingle();
+
+        if (stateError) {
+
+            throw new Error(
+                "Не удалось проверить статус письма. ♡"
+            );
+        }
+
+
+        // Если письмо уже прочитано,
+        // сохраняем первоначальное время прочтения
+
+        if (state?.read_at) {
+
+            return state.read_at;
+        }
+
+        const readAt = new Date().toISOString();
+
+
+        // Создаём состояние, если его ещё нет
+
+        if (!state) {
+
+            const { error: insertError } =
+                await client
+                    .from("letter_states")
+                    .insert({
+
+                        letter_id: letterId,
+
+                        user_id: profile.id,
+
+                        read_at: readAt
+
+                    });
+
+            if (!insertError) {
+
+                return readAt;
+            }
+
+            // Другое устройство могло создать
+            // состояние одновременно с нами
+
+            if (insertError.code !== "23505") {
+
+                console.error(
+                    "Ошибка создания состояния:",
+                    insertError.code
+                );
+
+                throw new Error(
+                    "Не удалось сохранить статус прочтения. ♡"
+                );
+            }
+        }
+
+
+        // Обновляем только время прочтения,
+        // не затрагивая избранное и удаление
+
+        const { error: updateError } =
+            await client
+                .from("letter_states")
+                .update({
+
+                    read_at: readAt
+
+                })
+                .eq("letter_id", letterId)
+                .eq("user_id", profile.id)
+                .is("read_at", null);
+
+        if (updateError) {
+
+            console.error(
+                "Ошибка обновления состояния:",
+                updateError.code
+            );
+
+            throw new Error(
+                "Не удалось сохранить статус прочтения. ♡"
+            );
+        }
+
+
+        // Получаем фактически сохранённое время
+
+        const {
+            data: savedState,
+            error: savedError
+        } = await client
+            .from("letter_states")
+            .select("read_at")
+            .eq("letter_id", letterId)
+            .eq("user_id", profile.id)
+            .single();
+
+        if (
+            savedError ||
+            !savedState?.read_at
+        ) {
+
+            throw new Error(
+                "Не удалось подтвердить прочтение письма. ♡"
+            );
+        }
+
+        return savedState.read_at;
     }
 
 
     /* ===== ПУБЛИЧНЫЙ ИНТЕРФЕЙС ===== */
 
     return {
+
         getCurrentProfile,
+
         getRecipient,
+
         sendLetter,
+
         getInbox,
+
         getSent,
-        getLetter
+
+        getLetter,
+
+        markAsRead
+
     };
 
 })();
 
 /* =========================================
-   КОНЕЦ МОДУЛЯ РАБОТЫ С ПИСЬМАМИ
+   КОНЕЦ МОДУЛЯ РАБОТЫ С БАЗОЙ ДАННЫХ
    ========================================= */
