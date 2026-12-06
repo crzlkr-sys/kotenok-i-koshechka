@@ -24,7 +24,7 @@
 
   <link
     rel="stylesheet"
-    href="../css/mail.css?v=6">
+    href="../css/mail.css?v=7">
 
 </head>
 
@@ -34,7 +34,29 @@
 
     <!-- Основное содержимое почты -->
 
-    <div id="mail-container"></div>
+    <div id="mail-container">
+
+      <div class="mail-page">
+
+        <section class="mail-panel mail-auth-panel">
+
+          <div class="mail-auth-lock">
+            💌
+          </div>
+
+          <h3 class="mail-auth-title">
+            Открываем нашу почту...
+          </h3>
+
+          <p class="mail-auth-description">
+            Ещё маленькое мгновение ♡
+          </p>
+
+        </section>
+
+      </div>
+
+    </div>
 
     <!-- Возвращение в уютную комнатку -->
 
@@ -61,9 +83,28 @@
 
   </main>
 
-  <!-- Программный модуль почты -->
+
+  <!-- ===== БИБЛИОТЕКА SUPABASE ===== -->
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+  </script>
+
+
+  <!-- ===== ПОДКЛЮЧЕНИЕ К БАЗЕ ДАННЫХ ===== -->
+
+  <script src="../js/supabase.js?v=1"></script>
+
+
+  <!-- ===== ПРОГРАММНЫЙ МОДУЛЬ ПОЧТЫ ===== -->
 
   <script src="../js/mail.js?v=2"></script>
+
+
+  <!-- ===== ЗАЩИЩЁННАЯ АВТОРИЗАЦИЯ ===== -->
+
+  <script src="../js/mail-auth.js?v=1"></script>
+
 
   <script>
 
@@ -78,23 +119,34 @@
 
     // ===== ОТКРЫТИЕ ПОЧТЫ =====
 
-    function initializeMail() {
-
-      const character =
-        localStorage.getItem("selectedCharacter");
+    async function initializeMail() {
 
       const container =
         document.getElementById("mail-container");
 
+      if (!container) return;
 
-      // Проверяем выбранного персонажа
+
+      // Проверяем подключение библиотеки Supabase
 
       if (
-        character !== "Котёнок" &&
-        character !== "Кошечка"
+        typeof window.supabase === "undefined"
       ) {
 
-        window.location.replace("../index.html");
+        container.textContent =
+          "Не удалось загрузить библиотеку нашей почты. Проверь интернет и обнови страницу. ♡";
+
+        return;
+
+      }
+
+
+      // Проверяем подключение к базе данных
+
+      if (!window.mailSupabase) {
+
+        container.textContent =
+          "Не удалось подключиться к нашей почте. ♡";
 
         return;
 
@@ -109,16 +161,40 @@
       ) {
 
         container.textContent =
-          "Не удалось открыть нашу почту. Попробуй обновить страницу ♡";
+          "Не удалось загрузить нашу почту. Попробуй обновить страницу. ♡";
 
         return;
 
       }
 
 
-      // Открываем почту
+      // Проверяем загрузку модуля авторизации
 
-      LittleMail.open(container, character);
+      if (
+        typeof MailAuth === "undefined" ||
+        typeof MailAuth.init !== "function"
+      ) {
+
+        container.textContent =
+          "Не удалось открыть защищённый вход в почту. ♡";
+
+        return;
+
+      }
+
+
+      // Запускаем защищённую авторизацию
+
+      try {
+
+        await MailAuth.init(container);
+
+      } catch (error) {
+
+        container.textContent =
+          "Не удалось открыть нашу почту. Попробуй обновить страницу. ♡";
+
+      }
 
     }
 
