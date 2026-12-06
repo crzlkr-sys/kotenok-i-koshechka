@@ -1,7 +1,7 @@
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
    Просмотр и чтение писем
-   Версия 1
+   Версия 2
    ========================================= */
 
 const MailReader = (() => {
@@ -278,12 +278,33 @@ const MailReader = (() => {
         const characters =
             getCharacters(profile, letter);
 
+
+        // Только входящие письма могут быть новыми
+
+        const isUnread =
+
+            type === "inbox" &&
+
+            letter.recipient_id === profile.id &&
+
+            letter.is_read === false;
+
+
         const card = createElement(
+
             "button",
-            "mail-letter-card"
+
+            isUnread
+
+                ? "mail-letter-card unread"
+
+                : "mail-letter-card"
         );
 
         card.type = "button";
+
+
+        // Конвертик
 
         const envelope = createElement("img");
 
@@ -291,6 +312,9 @@ const MailReader = (() => {
             getEnvelope(letter.envelope);
 
         envelope.alt = "Конвертик письма";
+
+
+        // Информация о письме
 
         const info = createElement(
             "div",
@@ -308,6 +332,14 @@ const MailReader = (() => {
                 : "Кому: " + characters.recipient + " ♡"
         );
 
+
+        // Тема письма
+
+        const subjectRow = createElement(
+            "div",
+            "mail-letter-subject-row"
+        );
+
         const subject = createElement(
             "p",
             "mail-letter-subject",
@@ -315,6 +347,25 @@ const MailReader = (() => {
             letter.subject ||
             "Письмо без темы"
         );
+
+        subjectRow.appendChild(subject);
+
+
+        // Метка нового письма
+
+        if (isUnread) {
+
+            const badge = createElement(
+                "span",
+                "mail-letter-new-badge",
+                "Новое ♡"
+            );
+
+            subjectRow.appendChild(badge);
+        }
+
+
+        // Предварительный просмотр
 
         const message = String(
             letter.message || ""
@@ -331,6 +382,9 @@ const MailReader = (() => {
                 : message || "Письмо ♡"
         );
 
+
+        // Дата отправки
+
         const date = createElement(
             "p",
             "mail-letter-date",
@@ -339,7 +393,7 @@ const MailReader = (() => {
 
         info.append(
             character,
-            subject,
+            subjectRow,
             preview,
             date
         );
@@ -511,12 +565,43 @@ const MailReader = (() => {
                 )
             ) return;
 
-            renderLetter(
+
+            // Сначала показываем само письмо
+
+            panel = renderLetter(
                 container,
                 letter,
                 type,
                 profile
             );
+
+
+            // Затем сохраняем статус прочтения
+
+            if (
+
+                type === "inbox" &&
+
+                letter.recipient_id === profile.id &&
+
+                letter.is_read === false
+
+            ) {
+
+                await markLetterAsRead(
+
+                    container,
+
+                    panel,
+
+                    letter,
+
+                    version,
+
+                    profile
+
+                );
+            }
 
         } catch (error) {
 
@@ -549,6 +634,172 @@ const MailReader = (() => {
             panel.appendChild(
                 createBackButton(container, type)
             );
+        }
+    }
+
+
+    /* ===== СОХРАНЕНИЕ СТАТУСА ПРОЧТЕНИЯ ===== */
+
+    async function markLetterAsRead(
+
+        container,
+
+        panel,
+
+        letter,
+
+        version,
+
+        profile
+
+    ) {
+
+        if (
+            !isCurrent(
+                container,
+                version,
+                profile
+            )
+        ) return;
+
+
+        // Создаём небольшое служебное сообщение
+
+        const status = createElement(
+            "div",
+            "mail-read-status",
+            "Сохраняем статус прочтения... ♡"
+        );
+
+        status.setAttribute("role", "status");
+
+        const backButton =
+            panel.querySelector(".mail-reader-back");
+
+        panel.insertBefore(
+            status,
+            backButton
+        );
+
+
+        // Пока сохраняется статус, ждём завершения
+
+        if (backButton) {
+
+            backButton.disabled = true;
+        }
+
+        try {
+
+            if (
+                typeof MailAPI.markAsRead !== "function"
+            ) {
+
+                throw new Error(
+                    "Модуль прочтения недоступен."
+                );
+            }
+
+            const readAt =
+                await MailAPI.markAsRead(letter.id);
+
+            if (
+                !isCurrent(
+                    container,
+                    version,
+                    profile
+                )
+            ) return;
+
+
+            // Обновляем локальное состояние письма
+
+            letter.read_at = readAt;
+
+            letter.is_read = true;
+
+
+            // Убираем служебное сообщение
+
+            status.remove();
+
+        } catch (error) {
+
+            if (
+                !isCurrent(
+                    container,
+                    version,
+                    profile
+                )
+            ) return;
+
+
+            // Даже при ошибке само письмо
+            // остаётся доступным для чтения
+
+            status.textContent =
+                "Письмо открыто, но статус прочтения пока не удалось сохранить. ♡";
+
+            status.classList.add(
+                "mail-read-status-error"
+            );
+
+
+            // Возможность повторить сохранение
+
+            const retry = createElement(
+                "button",
+                "mail-read-retry",
+                "Повторить ♡"
+            );
+
+            retry.type = "button";
+
+            retry.addEventListener("click", () => {
+
+                if (
+                    !isCurrent(
+                        container,
+                        version,
+                        profile
+                    )
+                ) return;
+
+                status.remove();
+
+                markLetterAsRead(
+
+                    container,
+
+                    panel,
+
+                    letter,
+
+                    version,
+
+                    profile
+
+                );
+            });
+
+            status.appendChild(retry);
+
+        } finally {
+
+            if (
+
+                isCurrent(
+                    container,
+                    version,
+                    profile
+                ) &&
+
+                backButton
+
+            ) {
+
+                backButton.disabled = false;
+            }
         }
     }
 
@@ -690,6 +941,8 @@ const MailReader = (() => {
             paper,
             createBackButton(container, type)
         );
+
+        return panel;
     }
 
 
