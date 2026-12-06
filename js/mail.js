@@ -1,6 +1,7 @@
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
    Программный модуль
+   Версия 3
    ========================================= */
 
 const LittleMail = (() => {
@@ -12,23 +13,28 @@ const LittleMail = (() => {
     const envelopes = [
         {
             name: "Розовое сердечко",
-            file: "envelope_pink_heart.png"
+            file: "envelope_pink_heart.png",
+            type: "pink_heart"
         },
         {
             name: "Нежная лаванда",
-            file: "envelope_lavender.png"
+            file: "envelope_lavender.png",
+            type: "lavender"
         },
         {
             name: "Цветочная нежность",
-            file: "envelope_peach_flower.png"
+            file: "envelope_peach_flower.png",
+            type: "peach_flower"
         },
         {
             name: "Зимняя сказка",
-            file: "envelope_blue_snowflake.png"
+            file: "envelope_blue_snowflake.png",
+            type: "blue_snowflake"
         },
         {
             name: "Лунная ночь",
-            file: "envelope_night_moon.png"
+            file: "envelope_night_moon.png",
+            type: "night_moon"
         }
     ];
 
@@ -39,6 +45,7 @@ const LittleMail = (() => {
     let selectedEnvelope = 0;
     let photoUrl = null;
     let photoFile = null;
+    let isSending = false;
 
     let draft = createEmptyDraft();
 
@@ -51,6 +58,7 @@ const LittleMail = (() => {
             bedtime: false
         };
     }
+
 
     /* ===== ВСТРОЕННЫЕ ИКОНКИ ===== */
 
@@ -133,6 +141,7 @@ const LittleMail = (() => {
         `;
     }
 
+
     /* ===== ОТКРЫТИЕ ПОЧТЫ ===== */
 
     function open(container, character) {
@@ -143,8 +152,10 @@ const LittleMail = (() => {
             character !== "Котёнок" &&
             character !== "Кошечка"
         ) {
+
             container.textContent =
-                "Сначала выбери своего персонажа ♡";
+                "Сначала войди в свою почту ♡";
+
             return;
         }
 
@@ -167,6 +178,7 @@ const LittleMail = (() => {
 
         render();
     }
+
 
     /* ===== ОСНОВНАЯ СТРАНИЦА ===== */
 
@@ -283,6 +295,7 @@ const LittleMail = (() => {
         renderTab();
     }
 
+
     /* ===== КНОПКИ НАВИГАЦИИ ===== */
 
     function tabButton(id, iconName, title) {
@@ -317,6 +330,8 @@ const LittleMail = (() => {
 
     function switchTab(tab) {
 
+        if (isSending) return;
+
         saveEditorState();
 
         activeTab = tab;
@@ -342,6 +357,7 @@ const LittleMail = (() => {
 
         renderTab();
     }
+
 
     /* ===== СОДЕРЖИМОЕ ВКЛАДОК ===== */
 
@@ -399,6 +415,7 @@ const LittleMail = (() => {
                 break;
         }
     }
+
 
     /* ===== РЕДАКТОР ПИСЬМА ===== */
 
@@ -640,6 +657,7 @@ const LittleMail = (() => {
         `;
     }
 
+
     /* ===== РАБОТА РЕДАКТОРА ===== */
 
     function bindComposer() {
@@ -724,11 +742,12 @@ const LittleMail = (() => {
         updatePhotoPreview();
     }
 
+
     /* ===== ВЫБОР КОНВЕРТА ===== */
 
     function selectEnvelope(index) {
 
-        if (!envelopes[index]) return;
+        if (!envelopes[index] || isSending) return;
 
         selectedEnvelope = index;
 
@@ -750,13 +769,14 @@ const LittleMail = (() => {
             });
     }
 
+
     /* ===== ПРИКРЕПЛЕНИЕ ФОТО ===== */
 
     function handlePhoto(event) {
 
         const file = event.target.files[0];
 
-        if (!file) return;
+        if (!file || isSending) return;
 
         if (!file.type.startsWith("image/")) {
 
@@ -839,6 +859,7 @@ const LittleMail = (() => {
         }
     }
 
+
     /* ===== ПИСЬМО В БУДУЩЕЕ ===== */
 
     function updateFutureFields() {
@@ -863,6 +884,7 @@ const LittleMail = (() => {
             String(draft.future)
         );
     }
+
 
     /* ===== ВРЕМЕННЫЙ ЧЕРНОВИК ===== */
 
@@ -967,6 +989,7 @@ const LittleMail = (() => {
             });
     }
 
+
     /* ===== ПУСТЫЕ ПОЧТОВЫЕ ВКЛАДКИ ===== */
 
     function renderEmpty(iconName, title, text) {
@@ -994,52 +1017,236 @@ const LittleMail = (() => {
         `;
     }
 
-    /* ===== ОТПРАВКА ПИСЬМА ===== */
 
-    function sendLetter() {
+    /* ===== НАСТОЯЩАЯ ОТПРАВКА ПИСЬМА ===== */
+
+    async function sendLetter() {
+
+        if (isSending) return;
 
         saveEditorState();
+
+        // Проверяем содержимое письма
 
         if (!draft.message.trim() && !photoFile) {
 
             showEditorNotice(
-                "Напиши хотя бы несколько нежных слов или прикрепи фотографию. ♡"
+                "Напиши хотя бы несколько нежных слов. ♡"
             );
 
             return;
         }
 
-        if (draft.future) {
 
-            if (!draft.date) {
+        // Фотографии подключим отдельно
 
-                showEditorNotice(
-                    "Выбери дату и время для письма в будущее. ♡"
-                );
+        if (photoFile) {
 
-                return;
-            }
+            showEditorNotice(
+                "Отправка фотографий пока не подключена. Убери фотографию, чтобы отправить текстовое письмо. ♡"
+            );
 
-            const deliveryTime =
-                new Date(draft.date + ":00+05:00");
-
-            if (
-                !Number.isFinite(deliveryTime.getTime()) ||
-                deliveryTime.getTime() <= Date.now()
-            ) {
-
-                showEditorNotice(
-                    "Выбери дату и время в будущем. ♡"
-                );
-
-                return;
-            }
+            return;
         }
 
-        showEditorNotice(
-            "Письмо подготовлено ♡ Настоящая отправка станет доступна после подключения нашей защищённой почты. Пока письмо не отправлено."
+
+        // Отложенную доставку подключим отдельно
+
+        if (draft.future) {
+
+            showEditorNotice(
+                "Письма в будущее пока не подключены. Отключи эту функцию для обычной отправки. ♡"
+            );
+
+            return;
+        }
+
+
+        // Письма перед сном подключим отдельно
+
+        if (draft.bedtime) {
+
+            showEditorNotice(
+                "Письма перед сном пока не подключены. Отключи переключатель для обычной отправки. ♡"
+            );
+
+            return;
+        }
+
+
+        // Проверяем доступность почтового модуля
+
+        if (
+            typeof MailAPI === "undefined" ||
+            typeof MailAPI.sendLetter !== "function"
+        ) {
+
+            showEditorNotice(
+                "Не удалось подключиться к нашей почте. ♡"
+            );
+
+            return;
+        }
+
+
+        // Проверяем авторизованный профиль
+
+        if (
+            typeof MailAuth === "undefined" ||
+            typeof MailAuth.getProfile !== "function"
+        ) {
+
+            showEditorNotice(
+                "Необходимо снова войти в нашу почту. ♡"
+            );
+
+            return;
+        }
+
+        const profile = MailAuth.getProfile();
+
+        if (
+            !profile ||
+            profile.character !== sender
+        ) {
+
+            showEditorNotice(
+                "Не удалось подтвердить твой аккаунт. Войди в почту ещё раз. ♡"
+            );
+
+            return;
+        }
+
+
+        // Получаем элементы редактора
+
+        const button =
+            root.querySelector("#mail-send");
+
+        const editorPage =
+            root.querySelector(".mail-page");
+
+        if (
+            !button ||
+            !editorPage ||
+            button.disabled
+        ) return;
+
+        const originalContent = button.innerHTML;
+
+        const controls = Array.from(
+            editorPage.querySelectorAll(
+                "button, input, textarea"
+            )
         );
+
+        const previousStates = controls.map(
+            control => ({
+                control,
+                disabled: control.disabled
+            })
+        );
+
+
+        // Подготавливаем содержимое письма
+
+        const letter = {
+
+            subject: draft.subject,
+
+            message: draft.message,
+
+            envelope:
+                envelopes[selectedEnvelope].type
+        };
+
+
+        // Блокируем повторную отправку
+
+        isSending = true;
+
+        controls.forEach(control => {
+            control.disabled = true;
+        });
+
+        button.innerHTML = `
+            ${icon("plane")}
+            <span>Отправляем письмо... ♡</span>
+        `;
+
+        hideEditorNotice();
+
+
+        try {
+
+            // Сохраняем настоящее письмо в Supabase
+
+            await MailAPI.sendLetter(letter);
+
+
+            // Проверяем, что страница не была заменена
+
+            if (!editorPage.isConnected) return;
+
+
+            // Проверяем, что аккаунт не изменился
+
+            const currentProfile =
+                MailAuth.getProfile();
+
+            if (
+                !currentProfile ||
+                currentProfile.id !== profile.id
+            ) return;
+
+
+            // Очищаем редактор после успешной отправки
+
+            draft = createEmptyDraft();
+
+            selectedEnvelope = 0;
+
+            clearPhoto();
+
+            renderTab();
+
+
+            // Показываем подтверждение
+
+            showEditorNotice(
+                "Письмо отправлено с любовью! ♡"
+            );
+
+        } catch (error) {
+
+            // При ошибке письмо остаётся в редакторе
+
+            if (editorPage.isConnected) {
+
+                showEditorNotice(
+                    error.message ||
+                    "Не удалось отправить письмо. Попробуй ещё раз. ♡"
+                );
+
+            }
+
+        } finally {
+
+            // Разблокируем интерфейс
+
+            isSending = false;
+
+            previousStates.forEach(item => {
+
+                item.control.disabled =
+                    item.disabled;
+
+            });
+
+            button.innerHTML = originalContent;
+        }
     }
+
 
     /* ===== БЫСТРЫЕ ЗНАКИ ВНИМАНИЯ ===== */
 
@@ -1113,6 +1320,8 @@ const LittleMail = (() => {
 
     function quickAction(action) {
 
+        if (isSending) return;
+
         const messages = {
 
             kiss: "Воздушный поцелуй 💋",
@@ -1126,10 +1335,11 @@ const LittleMail = (() => {
 
         showNotice(
             messages[action] +
-            " — пока это предварительный просмотр. " +
-            "Отправка станет доступна после подключения почты."
+            " Пока это предварительный просмотр. " +
+            "Настоящую отправку знаков внимания подключим позже."
         );
     }
+
 
     /* ===== СЛУЖЕБНЫЕ СООБЩЕНИЯ ===== */
 
@@ -1171,6 +1381,7 @@ const LittleMail = (() => {
         if (notice) notice.hidden = true;
     }
 
+
     /* ===== ПУБЛИЧНЫЙ ИНТЕРФЕЙС ===== */
 
     return {
@@ -1179,4 +1390,6 @@ const LittleMail = (() => {
 
 })();
 
-/* ===== КОНЕЦ ПРОГРАММНОГО МОДУЛЯ ===== */
+/* =========================================
+   КОНЕЦ ПРОГРАММНОГО МОДУЛЯ
+   ========================================= */
