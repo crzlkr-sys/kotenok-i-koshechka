@@ -1,229 +1,237 @@
-<!-- Наша маленькая почта -->
 <!DOCTYPE html>
 <html lang="ru">
 
 <head>
 
-  <meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-  <meta
-    name="theme-color"
-    content="#fff3fa">
+    <meta
+        name="theme-color"
+        content="#fff3fa"
+    >
 
-  <meta
-    name="description"
-    content="Наша маленькая почта для Котёнка и Кошечки">
+    <meta
+        name="description"
+        content="Наша маленькая почта для Котёнка и Кошечки"
+    >
 
-  <title>Наша маленькая почта 💌</title>
+    <title>Наша маленькая почта 💌</title>
 
-  <!-- Независимое оформление почты -->
-
-  <link
-    rel="stylesheet"
-    href="../css/mail.css?v=7">
+    <link
+        rel="stylesheet"
+        href="../css/mail.css?v=8"
+    >
 
 </head>
 
 <body class="mail-body">
 
-  <main class="mail-shell">
+    <main class="mail-shell">
 
-    <!-- Основное содержимое почты -->
+        <div id="mail-container">
 
-    <div id="mail-container">
+            <div class="mail-page">
 
-      <div class="mail-page">
+                <section class="mail-panel mail-auth-panel">
 
-        <section class="mail-panel mail-auth-panel">
+                    <div class="mail-auth-lock">
+                        💌
+                    </div>
 
-          <div class="mail-auth-lock">
-            💌
-          </div>
+                    <h3 class="mail-auth-title">
+                        Открываем нашу почту...
+                    </h3>
 
-          <h3 class="mail-auth-title">
-            Открываем нашу почту...
-          </h3>
+                    <p class="mail-auth-description">
+                        Ещё маленькое мгновение ♡
+                    </p>
 
-          <p class="mail-auth-description">
-            Ещё маленькое мгновение ♡
-          </p>
+                </section>
 
-        </section>
+            </div>
 
-      </div>
+        </div>
 
-    </div>
 
-    <!-- Возвращение в уютную комнатку -->
+        <!-- Возвращение в комнатку -->
 
-    <div class="mail-return">
+        <div class="mail-return">
 
-      <button
-        type="button"
-        class="mail-return-button"
-        onclick="returnToRoom()">
+            <button
+                type="button"
+                class="mail-return-button"
+                onclick="returnToRoom()"
+            >
+                ← Вернуться в комнатку ♡
+            </button>
 
-        ← Вернуться в комнатку ♡
+        </div>
 
-      </button>
 
-    </div>
+        <!-- Подпись -->
 
-    <!-- Подпись -->
+        <footer class="mail-footer">
 
-    <footer class="mail-footer">
+            Сделано с любовью для двоих ♡
 
-      Сделано с любовью для двоих ♡
+        </footer>
 
-    </footer>
+    </main>
 
-  </main>
 
+    <!-- Библиотека Supabase -->
 
-  <!-- ===== БИБЛИОТЕКА SUPABASE ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script
-    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-  </script>
 
+    <!-- Подключение к базе данных -->
 
-  <!-- ===== ПОДКЛЮЧЕНИЕ К БАЗЕ ДАННЫХ ===== -->
+    <script src="../js/supabase.js?v=1"></script>
 
-  <script src="../js/supabase.js?v=1"></script>
 
+    <!-- Работа с письмами -->
 
-  <!-- ===== МОДУЛЬ РАБОТЫ С ПИСЬМАМИ ===== -->
+    <script src="../js/mail-api.js?v=1"></script>
 
-  <script src="../js/mail-api.js?v=1"></script>
 
+    <!-- Просмотр и чтение писем -->
 
-  <!-- ===== ПРОГРАММНЫЙ МОДУЛЬ ПОЧТЫ ===== -->
+    <script src="../js/mail-reader.js?v=1"></script>
 
-  <script src="../js/mail.js?v=3"></script>
 
+    <!-- Основной интерфейс почты -->
 
-  <!-- ===== ЗАЩИЩЁННАЯ АВТОРИЗАЦИЯ ===== -->
+    <script src="../js/mail.js?v=4"></script>
 
-  <script src="../js/mail-auth.js?v=1"></script>
 
+    <!-- Защищённая авторизация -->
 
-  <script>
+    <script src="../js/mail-auth.js?v=1"></script>
 
-    // ===== ВОЗВРАЩЕНИЕ В КОМНАТКУ =====
 
-    function returnToRoom() {
+    <!-- Запуск почты -->
 
-      window.location.href = "../index.html?room=1";
+    <script>
 
-    }
+        function returnToRoom() {
 
+            window.location.href =
+                "../index.html?room=1";
+        }
 
-    // ===== ОТКРЫТИЕ ПОЧТЫ =====
 
-    async function initializeMail() {
+        async function initializeMail() {
 
-      const container =
-        document.getElementById("mail-container");
+            const container =
+                document.getElementById("mail-container");
 
-      if (!container) return;
+            if (!container) return;
 
 
-      // Проверяем подключение библиотеки Supabase
+            // Проверяем библиотеку Supabase
 
-      if (
-        typeof window.supabase === "undefined"
-      ) {
+            if (typeof window.supabase === "undefined") {
 
-        container.textContent =
-          "Не удалось загрузить библиотеку нашей почты. Проверь интернет и обнови страницу. ♡";
+                container.textContent =
+                    "Не удалось загрузить библиотеку нашей почты. Попробуй обновить страницу. ♡";
 
-        return;
+                return;
+            }
 
-      }
 
+            // Проверяем подключение к базе данных
 
-      // Проверяем подключение к базе данных
+            if (!window.mailSupabase) {
 
-      if (!window.mailSupabase) {
+                container.textContent =
+                    "Не удалось подключиться к нашей почте. ♡";
 
-        container.textContent =
-          "Не удалось подключиться к нашей почте. ♡";
+                return;
+            }
 
-        return;
 
-      }
+            // Проверяем модуль работы с письмами
 
+            if (
+                typeof MailAPI === "undefined" ||
+                typeof MailAPI.sendLetter !== "function" ||
+                typeof MailAPI.getInbox !== "function" ||
+                typeof MailAPI.getSent !== "function" ||
+                typeof MailAPI.getLetter !== "function"
+            ) {
 
-      // Проверяем модуль работы с письмами
+                container.textContent =
+                    "Не удалось загрузить модуль работы с письмами. ♡";
 
-      if (
-        typeof MailAPI === "undefined" ||
-        typeof MailAPI.sendLetter !== "function"
-      ) {
+                return;
+            }
 
-        container.textContent =
-          "Не удалось загрузить модуль отправки писем. Попробуй обновить страницу. ♡";
 
-        return;
+            // Проверяем модуль чтения писем
 
-      }
+            if (
+                typeof MailReader === "undefined" ||
+                typeof MailReader.openList !== "function" ||
+                typeof MailReader.cancel !== "function"
+            ) {
 
+                container.textContent =
+                    "Не удалось загрузить модуль чтения писем. Попробуй обновить страницу. ♡";
 
-      // Проверяем загрузку почтового модуля
+                return;
+            }
 
-      if (
-        typeof LittleMail === "undefined" ||
-        typeof LittleMail.open !== "function"
-      ) {
 
-        container.textContent =
-          "Не удалось загрузить нашу почту. Попробуй обновить страницу. ♡";
+            // Проверяем основной интерфейс
 
-        return;
+            if (
+                typeof LittleMail === "undefined" ||
+                typeof LittleMail.open !== "function"
+            ) {
 
-      }
+                container.textContent =
+                    "Не удалось загрузить интерфейс нашей почты. ♡";
 
+                return;
+            }
 
-      // Проверяем загрузку модуля авторизации
 
-      if (
-        typeof MailAuth === "undefined" ||
-        typeof MailAuth.init !== "function"
-      ) {
+            // Проверяем модуль авторизации
 
-        container.textContent =
-          "Не удалось открыть защищённый вход в почту. ♡";
+            if (
+                typeof MailAuth === "undefined" ||
+                typeof MailAuth.init !== "function"
+            ) {
 
-        return;
+                container.textContent =
+                    "Не удалось загрузить защищённый вход в почту. ♡";
 
-      }
+                return;
+            }
 
 
-      // Запускаем защищённую авторизацию
+            // Открываем нашу почту
 
-      try {
+            try {
 
-        await MailAuth.init(container);
+                await MailAuth.init(container);
 
-      } catch (error) {
+            } catch (error) {
 
-        container.textContent =
-          "Не удалось открыть нашу почту. Попробуй обновить страницу. ♡";
+                container.textContent =
+                    "Не удалось открыть нашу почту. Попробуй обновить страницу. ♡";
+            }
+        }
 
-      }
 
-    }
+        initializeMail();
 
-
-    // ===== ЗАПУСК СТРАНИЦЫ =====
-
-    initializeMail();
-
-  </script>
+    </script>
 
 </body>
 
