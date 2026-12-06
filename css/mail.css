@@ -1908,3 +1908,243 @@ html {
 /* =========================================
    КОНЕЦ ОФОРМЛЕНИЯ ЧТЕНИЯ ПИСЕМ
    ========================================= */
+/* =========================================
+   НАША МАЛЕНЬКАЯ ПОЧТА
+   Прочитанные и непрочитанные письма
+   Версия 9
+   ========================================= */
+
+
+/* ===== НЕПРОЧИТАННОЕ ПИСЬМО ===== */
+
+.mail-letter-card.unread {
+    border: 1px solid #dfa1c9;
+
+    background: linear-gradient(
+        145deg,
+        #fff0fa,
+        #f9dff0
+    );
+
+    box-shadow:
+        0 0 0 1px #edc4df,
+        0 3px 10px #d38ab51a;
+}
+
+.mail-letter-card.unread .mail-letter-subject {
+    color: #a04480;
+}
+
+.mail-letter-card.unread .mail-letter-character {
+    color: #b05b93;
+}
+
+
+/* ===== ТЕМА И МЕТКА НОВОГО ПИСЬМА ===== */
+
+.mail-letter-subject-row {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    min-width: 0;
+    margin-bottom: 5px;
+}
+
+.mail-letter-subject-row .mail-letter-subject {
+    flex: 1 1 100px;
+    min-width: 0;
+    margin: 0;
+}
+
+
+/* ===== РОЗОВАЯ МЕТКА «НОВОЕ» ===== */
+
+.mail-letter-new-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    padding: 4px 8px;
+
+    border: 1px solid #e8afd1;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #fce0f1,
+        #f4c4e1
+    );
+
+    color: #a04480;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    box-shadow: 0 2px 5px #c87ba21a;
+}
+
+
+/* ===== СОХРАНЕНИЕ СТАТУСА ПРОЧТЕНИЯ ===== */
+
+.mail-read-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    margin: 12px 0;
+    padding: 12px;
+
+    border: 1px solid #ead1e1;
+    border-radius: 14px;
+
+    background: #fff5fc;
+
+    color: #956d89;
+
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* ===== ОШИБКА СОХРАНЕНИЯ ===== */
+
+.mail-read-status-error {
+    border-color: #e6b5c9;
+    background: #fff0f5;
+    color: #a45b7e;
+}
+
+
+/* ===== ПОВТОРНОЕ СОХРАНЕНИЕ ===== */
+
+.mail-read-retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+    padding: 8px 18px;
+
+    border: 1px solid #dfb1d0;
+    border-radius: 24px;
+
+    background: linear-gradient(
+        145deg,
+        #fff7fc,
+        #f6dced
+    );
+
+    color: var(--mail-heading);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    font-style: normal;
+
+    cursor: pointer;
+}
+
+
+/* ===== ВРЕМЕННО НЕДОСТУПНАЯ КНОПКА ===== */
+
+.mail-reader-back:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+
+/* ===== ВЫДЕЛЕНИЕ ПРИ НАВИГАЦИИ ===== */
+
+.mail-letter-card:focus-visible,
+.mail-read-retry:focus-visible,
+.mail-reader-back:focus-visible {
+    outline: 2px solid #cf83b6;
+    outline-offset: 3px;
+}
+
+
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
+
+@media (max-width: 480px) {
+
+    .mail-letter-subject-row {
+        gap: 4px 6px;
+    }
+
+    .mail-letter-new-badge {
+        padding: 3px 7px;
+        font-size: 10px;
+    }
+
+    .mail-read-status {
+        padding: 10px;
+        font-size: 12px;
+    }
+}
+
+
+/* ===== ОЧЕНЬ УЗКИЕ ЭКРАНЫ ===== */
+
+@media (max-width: 360px) {
+
+    .mail-letter-subject-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mail-letter-subject-row .mail-letter-subject {
+        flex: 0 1 auto;
+    }
+}
+
+
+/* ===== ПЛАНШЕТЫ И КОМПЬЮТЕРЫ ===== */
+
+@media (min-width: 768px) {
+
+    .mail-letter-new-badge {
+        padding: 5px 11px;
+        font-size: 12px;
+    }
+
+    .mail-letter-subject-row {
+        gap: 8px 12px;
+    }
+
+    .mail-read-status {
+        padding: 15px;
+        font-size: 15px;
+    }
+
+    .mail-read-retry {
+        font-size: 15px;
+    }
+}
+
+
+/* ===== НАВЕДЕНИЕ МЫШИ ===== */
+
+@media (hover: hover) {
+
+    .mail-letter-card.unread:hover {
+        border-color: #d38ab9;
+        background: #f9d9ed;
+    }
+
+    .mail-read-retry:hover {
+        background: #f3d4e8;
+    }
+}
+
+
+/* =========================================
+   КОНЕЦ ОФОРМЛЕНИЯ СТАТУСОВ ПРОЧТЕНИЯ
+   ========================================= */
