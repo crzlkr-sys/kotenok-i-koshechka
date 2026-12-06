@@ -1,0 +1,710 @@
+/* =========================================
+   НАША МАЛЕНЬКАЯ ПОЧТА
+   Просмотр и чтение писем
+   Версия 1
+   ========================================= */
+
+const MailReader = (() => {
+
+    const envelopePath =
+        "../images/mail/envelopes/";
+
+    const decorPath =
+        "../images/mail/decorations/";
+
+    const envelopes = {
+
+        pink_heart: "envelope_pink_heart.png",
+
+        lavender: "envelope_lavender.png",
+
+        peach_flower: "envelope_peach_flower.png",
+
+        blue_snowflake: "envelope_blue_snowflake.png",
+
+        night_moon: "envelope_night_moon.png"
+
+    };
+
+    let requestVersion = 0;
+
+
+    /* ===== ОФОРМЛЕНИЕ КОНВЕРТА ===== */
+
+    function getEnvelope(type) {
+
+        const file = Object.prototype
+            .hasOwnProperty.call(envelopes, type)
+                ? envelopes[type]
+                : envelopes.pink_heart;
+
+        return envelopePath + file;
+    }
+
+
+    /* ===== ДАТА И ВРЕМЯ ПО ОРЕНБУРГУ ===== */
+
+    function formatDate(value) {
+
+        if (!value) return "";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+
+            return "";
+        }
+
+        return new Intl.DateTimeFormat("ru-RU", {
+
+            timeZone: "Asia/Yekaterinburg",
+
+            day: "numeric",
+
+            month: "long",
+
+            year: "numeric",
+
+            hour: "2-digit",
+
+            minute: "2-digit"
+
+        }).format(date);
+    }
+
+
+    /* ===== БЕЗОПАСНОЕ СОЗДАНИЕ ЭЛЕМЕНТОВ ===== */
+
+    function createElement(tag, className, text) {
+
+        const element =
+            document.createElement(tag);
+
+        if (className) {
+
+            element.className = className;
+        }
+
+        if (text !== undefined) {
+
+            element.textContent = text;
+        }
+
+        return element;
+    }
+
+
+    /* ===== ОПРЕДЕЛЕНИЕ ПЕРСОНАЖЕЙ ===== */
+
+    function getCharacters(profile, letter) {
+
+        const partner =
+            profile.character === "Котёнок"
+                ? "Кошечка"
+                : "Котёнок";
+
+        const isOutgoing =
+            letter.sender_id === profile.id;
+
+        return {
+
+            sender: isOutgoing
+                ? profile.character
+                : partner,
+
+            recipient: isOutgoing
+                ? partner
+                : profile.character
+
+        };
+    }
+
+
+    /* ===== ПРОВЕРКА АКТУАЛЬНОСТИ ЗАПРОСА ===== */
+
+    function isCurrent(container, version, profile) {
+
+        if (!container.isConnected) {
+
+            return false;
+        }
+
+        if (version !== requestVersion) {
+
+            return false;
+        }
+
+        const currentProfile =
+            MailAuth.getProfile();
+
+        return Boolean(
+
+            currentProfile &&
+            profile &&
+            currentProfile.id === profile.id
+
+        );
+    }
+
+    function cancel() {
+
+        requestVersion++;
+    }
+
+
+    /* ===== СОЗДАНИЕ ПОЧТОВОЙ ПАНЕЛИ ===== */
+
+    function createPanel(container, title) {
+
+        container.replaceChildren();
+
+        const panel = createElement(
+            "section",
+            "mail-panel"
+        );
+
+        const heading = createElement(
+            "h3",
+            "mail-panel-title",
+            title
+        );
+
+        panel.appendChild(heading);
+
+        container.appendChild(panel);
+
+        return panel;
+    }
+
+
+    /* ===== СООБЩЕНИЕ О ЗАГРУЗКЕ ===== */
+
+    function renderLoading(panel, text) {
+
+        const loading = createElement(
+            "div",
+            "mail-reader-loading"
+        );
+
+        loading.setAttribute("role", "status");
+
+        const paw = createElement(
+            "img",
+            "mail-reader-loading-paw"
+        );
+
+        paw.src = decorPath + "mail_paw.png";
+
+        paw.alt = "";
+
+        const message = createElement(
+            "p",
+            "",
+            text
+        );
+
+        loading.append(paw, message);
+
+        panel.appendChild(loading);
+    }
+
+
+    /* ===== ПУСТОЙ СПИСОК ===== */
+
+    function renderEmpty(panel, type) {
+
+        const empty = createElement(
+            "div",
+            "mail-empty"
+        );
+
+        const paw = createElement("img");
+
+        paw.src = decorPath + "mail_paw.png";
+
+        paw.alt = "";
+
+        const text = createElement(
+            "p",
+            "",
+            type === "inbox"
+
+                ? "Здесь будут появляться письма от твоей второй половинки. ♡"
+
+                : "Здесь будут храниться отправленные тобой письма. ♡"
+        );
+
+        empty.append(paw, text);
+
+        panel.appendChild(empty);
+    }
+
+
+    /* ===== СООБЩЕНИЕ ОБ ОШИБКЕ ===== */
+
+    function renderError(panel, message, retry) {
+
+        const notice = createElement(
+            "div",
+            "mail-notice",
+            message
+        );
+
+        notice.setAttribute("role", "status");
+
+        const button = createElement(
+            "button",
+            "mail-reader-back",
+            "Попробовать ещё раз ♡"
+        );
+
+        button.type = "button";
+
+        button.addEventListener("click", retry);
+
+        panel.append(notice, button);
+    }
+
+
+    /* ===== КАРТОЧКА ПИСЬМА ===== */
+
+    function createLetterCard(
+        container,
+        letter,
+        type,
+        profile
+    ) {
+
+        const characters =
+            getCharacters(profile, letter);
+
+        const card = createElement(
+            "button",
+            "mail-letter-card"
+        );
+
+        card.type = "button";
+
+        const envelope = createElement("img");
+
+        envelope.src =
+            getEnvelope(letter.envelope);
+
+        envelope.alt = "Конвертик письма";
+
+        const info = createElement(
+            "div",
+            "mail-letter-info"
+        );
+
+        const character = createElement(
+            "p",
+            "mail-letter-character",
+
+            type === "inbox"
+
+                ? "От: " + characters.sender + " ♡"
+
+                : "Кому: " + characters.recipient + " ♡"
+        );
+
+        const subject = createElement(
+            "p",
+            "mail-letter-subject",
+
+            letter.subject ||
+            "Письмо без темы"
+        );
+
+        const message = String(
+            letter.message || ""
+        ).replace(/\s+/g, " ").trim();
+
+        const preview = createElement(
+            "p",
+            "mail-letter-preview",
+
+            message.length > 120
+
+                ? message.slice(0, 120) + "…"
+
+                : message || "Письмо ♡"
+        );
+
+        const date = createElement(
+            "p",
+            "mail-letter-date",
+            formatDate(letter.created_at)
+        );
+
+        info.append(
+            character,
+            subject,
+            preview,
+            date
+        );
+
+        card.append(envelope, info);
+
+        card.addEventListener("click", () => {
+
+            openLetter(
+                container,
+                letter.id,
+                type
+            );
+        });
+
+        return card;
+    }
+
+
+    /* ===== ЗАГРУЗКА СПИСКА ПИСЕМ ===== */
+
+    async function openList(container, type) {
+
+        if (!container) return;
+
+        if (
+            type !== "inbox" &&
+            type !== "sent"
+        ) return;
+
+        const version = ++requestVersion;
+
+        const profile =
+            MailAuth.getProfile();
+
+        if (!profile) {
+
+            container.textContent =
+                "Необходимо снова войти в почту. ♡";
+
+            return;
+        }
+
+        const title = type === "inbox"
+
+            ? "💌 Входящие письма"
+
+            : "📨 Отправленные письма";
+
+        let panel = createPanel(
+            container,
+            title
+        );
+
+        renderLoading(
+            panel,
+            "Ищем наши письма... ♡"
+        );
+
+        try {
+
+            const letters = type === "inbox"
+
+                ? await MailAPI.getInbox()
+
+                : await MailAPI.getSent();
+
+            if (
+                !isCurrent(
+                    container,
+                    version,
+                    profile
+                )
+            ) return;
+
+            panel = createPanel(
+                container,
+                title
+            );
+
+            if (!letters.length) {
+
+                renderEmpty(panel, type);
+
+                return;
+            }
+
+            const list = createElement(
+                "div",
+                "mail-letter-list"
+            );
+
+            letters.forEach(letter => {
+
+                const card = createLetterCard(
+                    container,
+                    letter,
+                    type,
+                    profile
+                );
+
+                list.appendChild(card);
+            });
+
+            panel.appendChild(list);
+
+        } catch (error) {
+
+            if (
+                !isCurrent(
+                    container,
+                    version,
+                    profile
+                )
+            ) return;
+
+            panel = createPanel(
+                container,
+                title
+            );
+
+            renderError(
+                panel,
+
+                error.message ||
+                "Не удалось загрузить письма. ♡",
+
+                () => openList(container, type)
+            );
+        }
+    }
+
+
+    /* ===== ОТКРЫТИЕ ОТДЕЛЬНОГО ПИСЬМА ===== */
+
+    async function openLetter(
+        container,
+        letterId,
+        type
+    ) {
+
+        const version = ++requestVersion;
+
+        const profile =
+            MailAuth.getProfile();
+
+        if (!profile) return;
+
+        let panel = createPanel(
+            container,
+            "💌 Наше письмо"
+        );
+
+        renderLoading(
+            panel,
+            "Открываем конвертик... ♡"
+        );
+
+        try {
+
+            const letter =
+                await MailAPI.getLetter(letterId);
+
+            if (
+                !isCurrent(
+                    container,
+                    version,
+                    profile
+                )
+            ) return;
+
+            renderLetter(
+                container,
+                letter,
+                type,
+                profile
+            );
+
+        } catch (error) {
+
+            if (
+                !isCurrent(
+                    container,
+                    version,
+                    profile
+                )
+            ) return;
+
+            panel = createPanel(
+                container,
+                "💌 Наше письмо"
+            );
+
+            renderError(
+                panel,
+
+                error.message ||
+                "Не удалось открыть письмо. ♡",
+
+                () => openLetter(
+                    container,
+                    letterId,
+                    type
+                )
+            );
+
+            panel.appendChild(
+                createBackButton(container, type)
+            );
+        }
+    }
+
+
+    /* ===== КНОПКА ВОЗВРАЩЕНИЯ ===== */
+
+    function createBackButton(container, type) {
+
+        const button = createElement(
+            "button",
+            "mail-reader-back",
+            "← Вернуться к письмам ♡"
+        );
+
+        button.type = "button";
+
+        button.addEventListener("click", () => {
+
+            openList(container, type);
+        });
+
+        return button;
+    }
+
+
+    /* ===== ОФОРМЛЕНИЕ ОТКРЫТОГО ПИСЬМА ===== */
+
+    function renderLetter(
+        container,
+        letter,
+        type,
+        profile
+    ) {
+
+        const characters =
+            getCharacters(profile, letter);
+
+        const panel = createPanel(
+            container,
+            "💌 Наше письмо"
+        );
+
+
+        // Большой конвертик
+
+        const envelope = createElement(
+            "img",
+            "mail-open-envelope"
+        );
+
+        envelope.src =
+            getEnvelope(letter.envelope);
+
+        envelope.alt =
+            "Конвертик нашего письма";
+
+
+        // Отправитель и получатель
+
+        const details = createElement(
+            "div",
+            "mail-open-details"
+        );
+
+        const sender = createElement(
+            "p",
+            "mail-open-character",
+            "От: " + characters.sender + " ♡"
+        );
+
+        const recipient = createElement(
+            "p",
+            "mail-open-character",
+            "Кому: " + characters.recipient + " ♡"
+        );
+
+        const date = createElement(
+            "p",
+            "mail-open-date",
+            formatDate(letter.created_at)
+        );
+
+        details.append(
+            sender,
+            recipient,
+            date
+        );
+
+
+        // Светлый листочек с письмом
+
+        const paper = createElement(
+            "article",
+            "mail-open-paper"
+        );
+
+        const subject = createElement(
+            "h4",
+            "mail-open-subject",
+
+            letter.subject ||
+            "Письмо без темы"
+        );
+
+        const divider = createElement(
+            "div",
+            "mail-open-divider",
+            "♡"
+        );
+
+        const message = createElement(
+            "div",
+            "mail-open-message",
+            letter.message || ""
+        );
+
+        const paw = createElement(
+            "img",
+            "mail-open-paw"
+        );
+
+        paw.src = decorPath + "mail_paw.png";
+
+        paw.alt = "";
+
+        paper.append(
+            subject,
+            divider,
+            message,
+            paw
+        );
+
+
+        // Собираем открытое письмо
+
+        panel.append(
+            envelope,
+            details,
+            paper,
+            createBackButton(container, type)
+        );
+    }
+
+
+    /* ===== ПУБЛИЧНЫЙ ИНТЕРФЕЙС ===== */
+
+    return {
+
+        openList,
+
+        cancel
+
+    };
+
+})();
+
+/* =========================================
+   КОНЕЦ МОДУЛЯ ЧТЕНИЯ ПИСЕМ
+   ========================================= */
