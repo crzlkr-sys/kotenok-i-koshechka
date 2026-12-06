@@ -1,7 +1,7 @@
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
    Программный модуль
-   Версия 3
+   Версия 4
    ========================================= */
 
 const LittleMail = (() => {
@@ -46,6 +46,7 @@ const LittleMail = (() => {
     let photoUrl = null;
     let photoFile = null;
     let isSending = false;
+    let sessionVersion = 0;
 
     let draft = createEmptyDraft();
 
@@ -142,11 +143,39 @@ const LittleMail = (() => {
     }
 
 
+    /* ===== ОТМЕНА УСТАРЕВШИХ ЗАПРОСОВ ===== */
+
+    function cancelReaderRequests() {
+
+        if (
+            typeof MailReader !== "undefined" &&
+            typeof MailReader.cancel === "function"
+        ) {
+
+            MailReader.cancel();
+        }
+    }
+
+
     /* ===== ОТКРЫТИЕ ПОЧТЫ ===== */
 
     function open(container, character) {
 
         if (!container) return;
+
+        cancelReaderRequests();
+
+        sessionVersion++;
+
+        // При новом входе очищаем временные данные
+
+        draft = createEmptyDraft();
+
+        selectedEnvelope = 0;
+
+        isSending = false;
+
+        clearPhoto();
 
         if (
             character !== "Котёнок" &&
@@ -157,13 +186,6 @@ const LittleMail = (() => {
                 "Сначала войди в свою почту ♡";
 
             return;
-        }
-
-        if (sender !== character) {
-
-            draft = createEmptyDraft();
-            selectedEnvelope = 0;
-            clearPhoto();
         }
 
         root = container;
@@ -330,7 +352,17 @@ const LittleMail = (() => {
 
     function switchTab(tab) {
 
-        if (isSending) return;
+        if (isSending || !root) return;
+
+        const availableTabs = [
+            "compose",
+            "inbox",
+            "sent",
+            "favorites",
+            "drafts"
+        ];
+
+        if (!availableTabs.includes(tab)) return;
 
         saveEditorState();
 
@@ -363,6 +395,11 @@ const LittleMail = (() => {
 
     function renderTab() {
 
+        // Отменяем отображение результатов
+        // предыдущей вкладки
+
+        cancelReaderRequests();
+
         const content =
             root.querySelector("#mail-tab-content");
 
@@ -380,21 +417,13 @@ const LittleMail = (() => {
 
             case "inbox":
 
-                content.innerHTML = renderEmpty(
-                    "inbox",
-                    "Входящие письма",
-                    "Здесь будут появляться письма от твоей второй половинки. ♡"
-                );
+                openMailList(content, "inbox");
 
                 break;
 
             case "sent":
 
-                content.innerHTML = renderEmpty(
-                    "plane",
-                    "Отправленные письма",
-                    "Здесь будут храниться отправленные тобой письма. ♡"
-                );
+                openMailList(content, "sent");
 
                 break;
 
@@ -414,6 +443,35 @@ const LittleMail = (() => {
 
                 break;
         }
+    }
+
+
+    /* ===== НАСТОЯЩИЕ СПИСКИ ПИСЕМ ===== */
+
+    function openMailList(content, type) {
+
+        if (
+            typeof MailReader === "undefined" ||
+            typeof MailReader.openList !== "function"
+        ) {
+
+            content.innerHTML = renderEmpty(
+
+                type === "inbox"
+                    ? "inbox"
+                    : "plane",
+
+                type === "inbox"
+                    ? "Входящие письма"
+                    : "Отправленные письма",
+
+                "Не удалось загрузить модуль чтения писем. Попробуй обновить страницу. ♡"
+            );
+
+            return;
+        }
+
+        MailReader.openList(content, type);
     }
 
 
@@ -776,7 +834,11 @@ const LittleMail = (() => {
 
         const file = event.target.files[0];
 
-        if (!file || isSending) return;
+        if (
+            !file ||
+            isSending ||
+            !event.target.isConnected
+        ) return;
 
         if (!file.type.startsWith("image/")) {
 
@@ -1118,6 +1180,12 @@ const LittleMail = (() => {
         }
 
 
+        // Запоминаем текущую сессию интерфейса
+
+        const currentSessionVersion =
+            sessionVersion;
+
+
         // Получаем элементы редактора
 
         const button =
@@ -1161,6 +1229,26 @@ const LittleMail = (() => {
         };
 
 
+        // Проверяем актуальность сессии
+
+        function isCurrentSession() {
+
+            const currentProfile =
+                MailAuth.getProfile();
+
+            return Boolean(
+
+                editorPage.isConnected &&
+
+                currentSessionVersion === sessionVersion &&
+
+                currentProfile &&
+
+                currentProfile.id === profile.id
+            );
+        }
+
+
         // Блокируем повторную отправку
 
         isSending = true;
@@ -1184,20 +1272,9 @@ const LittleMail = (() => {
             await MailAPI.sendLetter(letter);
 
 
-            // Проверяем, что страница не была заменена
+            // Проверяем актуальность интерфейса
 
-            if (!editorPage.isConnected) return;
-
-
-            // Проверяем, что аккаунт не изменился
-
-            const currentProfile =
-                MailAuth.getProfile();
-
-            if (
-                !currentProfile ||
-                currentProfile.id !== profile.id
-            ) return;
+            if (!isCurrentSession()) return;
 
 
             // Очищаем редактор после успешной отправки
@@ -1221,7 +1298,7 @@ const LittleMail = (() => {
 
             // При ошибке письмо остаётся в редакторе
 
-            if (editorPage.isConnected) {
+            if (isCurrentSession()) {
 
                 showEditorNotice(
                     error.message ||
@@ -1232,9 +1309,15 @@ const LittleMail = (() => {
 
         } finally {
 
-            // Разблокируем интерфейс
+            // Старый запрос не должен менять
+            // состояние новой сессии
 
-            isSending = false;
+            if (
+                currentSessionVersion === sessionVersion
+            ) {
+
+                isSending = false;
+            }
 
             previousStates.forEach(item => {
 
