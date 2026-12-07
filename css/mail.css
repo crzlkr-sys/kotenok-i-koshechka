@@ -2149,3 +2149,17 @@ html {
 /* =========================================
    КОНЕЦ ОФОРМЛЕНИЯ СТАТУСОВ ПРОЧТЕНИЯ
    ========================================= */
+
+/* ===== ЛЮБИМЫЕ ПИСЬМА — версия 11 ===== */
+.mail-letter-favorite { position: relative; }
+.mail-letter-favorite .mail-letter-info { padding-right: 22px; }
+.mail-favorite-heart { position: absolute; top: 9px; right: 12px; color: #b94c83; font-size: 19px; line-height: 1; }
+.mail-favorite-intro { text-align: center; color: #78365f; margin: 0 0 16px; }
+.mail-favorite-empty-heart { color: #b94c83; font-size: 36px; }
+.mail-favorite-actions { text-align: center; margin-top: 16px; }
+.mail-favorite-button { width: 100%; max-width: 380px; min-height: 46px; padding: 10px 15px; border: 1px solid #e0b5d3; border-radius: 30px; background: #fce4f1; color: #78365f; font: bold 15px Georgia, serif; cursor: pointer; }
+.mail-favorite-button[aria-pressed="true"] { background: #f5dcec; }
+.mail-favorite-button:disabled { opacity: .65; cursor: wait; }
+.mail-favorite-button:focus-visible { outline: 2px solid #9c447f; outline-offset: 3px; }
+.mail-favorite-status { color: #78365f; font-size: 14px; margin: 8px 0 0; }
+.mail-favorite-status:empty { display: none; }
