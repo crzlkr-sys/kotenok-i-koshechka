@@ -1,7 +1,7 @@
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
    Работа с базой данных
-   Версия 3
+   Версия 4
    ========================================= */
 
 const MailAPI = (() => {
@@ -602,6 +602,62 @@ const MailAPI = (() => {
     }
 
 
+    /* ===== ЛЮБИМЫЕ ПИСЬМА ===== */
+
+    async function getFavorites(expectedProfileId) {
+        const client = getClient();
+        const profile = await getCurrentProfile();
+        if (profile.id !== expectedProfileId) throw new Error("Профиль изменился.");
+        const letters = [];
+        const pageSize = 100;
+        // Сначала личные отметки, затем доступные по RLS письма.
+        for (let offset = 0; ; offset += pageSize) {
+            const { data, error } = await client.from("letter_states")
+                .select("letter_id").eq("user_id", profile.id)
+                .eq("is_favorite", true).eq("is_deleted", false)
+                .order("letter_id").range(offset, offset + pageSize - 1);
+            if (error) throw new Error("Не удалось загрузить любимые письма. ♡");
+            const ids = (data || []).map(state => state.letter_id);
+            if (ids.length) {
+                const result = await client.from("letters").select(letterFields)
+                    .in("id", ids)
+                    .or(`sender_id.eq.${profile.id},recipient_id.eq.${profile.id}`);
+                if (result.error) throw new Error("Не удалось загрузить любимые письма. ♡");
+                letters.push(...await attachLetterStates(result.data || [], profile));
+            }
+            if (ids.length < pageSize) break;
+        }
+        if ((await getCurrentProfile()).id !== expectedProfileId) throw new Error("Профиль изменился.");
+        return letters.filter(letter => letter.is_favorite)
+            .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || a.id.localeCompare(b.id));
+    }
+
+    async function setFavorite(letterId, favorite, expectedProfileId) {
+        const client = getClient();
+        const profile = await getCurrentProfile();
+        if (profile.id !== expectedProfileId || typeof favorite !== "boolean") throw new Error("Профиль изменился.");
+        const letter = await getLetter(letterId);
+        if (letter.sender_id !== profile.id && letter.recipient_id !== profile.id) throw new Error("Письмо недоступно.");
+        if ((await getCurrentProfile()).id !== profile.id) throw new Error("Профиль изменился.");
+        const states = await getLetterStates(profile, [letterId]);
+        if (states.get(letterId)?.is_deleted) throw new Error("Письмо недоступно.");
+        // Не используем upsert: ключи состояния защищены от UPDATE.
+        if (!states.has(letterId)) {
+            const { error } = await client.from("letter_states").insert({
+                letter_id: letterId, user_id: profile.id, is_favorite: favorite
+            });
+            if (error && error.code !== "23505") throw new Error("Не удалось сохранить любимое письмо. ♡");
+        }
+        const { error } = await client.from("letter_states")
+            .update({ is_favorite: favorite }).eq("letter_id", letterId)
+            .eq("user_id", profile.id).eq("is_deleted", false);
+        if (error) throw new Error("Не удалось сохранить любимое письмо. ♡");
+        const saved = (await getLetterStates(profile, [letterId])).get(letterId);
+        if (!saved || saved.is_deleted || saved.is_favorite !== favorite ||
+            (await getCurrentProfile()).id !== profile.id) throw new Error("Не удалось подтвердить сохранение. ♡");
+        return saved.is_favorite;
+    }
+
     /* ===== ПУБЛИЧНЫЙ ИНТЕРФЕЙС ===== */
 
     return {
@@ -620,7 +676,9 @@ const MailAPI = (() => {
 
         getLetter,
 
-        markAsRead
+        markAsRead,
+        getFavorites,
+        setFavorite
 
     };
 
