@@ -1,7 +1,7 @@
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
    Просмотр и чтение писем
-   Версия 3
+   Версия 4
    ========================================= */
 
 const MailReader = (() => {
@@ -218,6 +218,13 @@ const MailReader = (() => {
             "mail-empty"
         );
 
+        if (type === "favorites") {
+            empty.append(createElement("div", "mail-favorite-empty-heart", "♡"),
+                createElement("p", "", "Здесь будут храниться твои самые любимые письма."),
+                createElement("p", "", "Сохраняй послания, которые хочется перечитывать снова и снова."));
+            panel.appendChild(empty);
+            return;
+        }
         const paw = createElement("img");
 
         paw.src = decorPath + "mail_paw.png";
@@ -283,8 +290,6 @@ const MailReader = (() => {
 
         const isUnread =
 
-            type === "inbox" &&
-
             letter.recipient_id === profile.id &&
 
             letter.is_read === false;
@@ -325,7 +330,7 @@ const MailReader = (() => {
             "p",
             "mail-letter-character",
 
-            type === "inbox"
+            letter.recipient_id === profile.id
 
                 ? "От: " + characters.sender + " ♡"
 
@@ -399,6 +404,12 @@ const MailReader = (() => {
         );
 
         card.append(envelope, info);
+        if (letter.is_favorite) {
+            card.classList.add("mail-letter-favorite");
+            const heart = createElement("span", "mail-favorite-heart", "♥");
+            heart.setAttribute("aria-label", "Любимое письмо");
+            card.appendChild(heart);
+        }
 
         card.addEventListener("click", () => {
 
@@ -421,7 +432,7 @@ const MailReader = (() => {
 
         if (
             type !== "inbox" &&
-            type !== "sent"
+            type !== "sent" && type !== "favorites"
         ) return;
 
         const version = ++requestVersion;
@@ -441,7 +452,7 @@ const MailReader = (() => {
 
             ? "💌 Входящие письма"
 
-            : "📨 Отправленные письма";
+            : type === "favorites" ? "♡ Любимые письма ♡" : "📨 Отправленные письма";
 
         let panel = createPanel(
             container,
@@ -459,7 +470,7 @@ const MailReader = (() => {
 
                 ? await MailAPI.getInbox()
 
-                : await MailAPI.getSent();
+                : type === "favorites" ? await MailAPI.getFavorites(profile.id) : await MailAPI.getSent();
 
             if (
                 !isCurrent(
@@ -474,6 +485,7 @@ const MailReader = (() => {
                 title
             );
 
+            if (type === "favorites") panel.appendChild(createElement("p", "mail-favorite-intro", "Самые дорогие сердцу послания хранятся здесь."));
             if (!letters.length) {
 
                 renderEmpty(panel, type);
@@ -580,9 +592,7 @@ const MailReader = (() => {
 
             if (
 
-                type === "inbox" &&
-
-                letter.recipient_id === profile.id &&
+                    letter.recipient_id === profile.id &&
 
                 letter.is_read === false
 
@@ -831,6 +841,39 @@ const MailReader = (() => {
     }
 
 
+    /* ===== ЛИЧНАЯ ОТМЕТКА ЛЮБИМОГО ПИСЬМА ===== */
+    function createFavoriteButton(container, letter, profile) {
+        const version = requestVersion;
+        const wrapper = createElement("div", "mail-favorite-actions");
+        const button = createElement("button", "mail-favorite-button");
+        button.type = "button";
+        const status = createElement("p", "mail-favorite-status");
+        status.setAttribute("role", "status");
+        function refresh() {
+            button.textContent = letter.is_favorite ? "♥ Убрать из любимых" : "♡ В любимые";
+            button.setAttribute("aria-pressed", String(letter.is_favorite));
+        }
+        refresh();
+        button.addEventListener("click", async () => {
+            if (button.disabled || !isCurrent(container, version, profile)) return;
+            button.disabled = true;
+            status.textContent = "Сохраняем... ♡";
+            try {
+                const saved = await MailAPI.setFavorite(letter.id, !letter.is_favorite, profile.id);
+                if (!isCurrent(container, version, profile)) return;
+                letter.is_favorite = saved;
+                refresh();
+                status.textContent = "";
+            } catch (error) {
+                if (isCurrent(container, version, profile)) status.textContent = "Не удалось подтвердить сохранение. Попробуй ещё раз. ♡";
+            } finally {
+                if (isCurrent(container, version, profile)) button.disabled = false;
+            }
+        });
+        wrapper.append(button, status);
+        return wrapper;
+    }
+
     /* ===== ОФОРМЛЕНИЕ ОТКРЫТОГО ПИСЬМА ===== */
 
     function renderLetter(
@@ -945,6 +988,7 @@ const MailReader = (() => {
             envelope,
             details,
             paper,
+            createFavoriteButton(container, letter, profile),
             createBackButton(container, type)
         );
 
