@@ -1,7 +1,7 @@
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
    Работа с базой данных
-   Версия 2
+   Версия 3
    ========================================= */
 
 const MailAPI = (() => {
@@ -319,6 +319,41 @@ const MailAPI = (() => {
     }
 
 
+    /* ===== СЧЁТЧИК НЕПРОЧИТАННЫХ ===== */
+
+    async function getUnreadCount(expectedProfileId) {
+        const client = getClient();
+        const profile = await getCurrentProfile();
+        if (profile.id !== expectedProfileId) {
+            throw new Error("Профиль изменился.");
+        }
+
+        // Загружаем только идентификаторы; срок доставки проверяет RLS.
+        const pageSize = 100;
+        let count = 0;
+        for (let offset = 0; ; offset += pageSize) {
+            const { data, error } = await client
+                .from("letters")
+                .select("id")
+                .eq("recipient_id", profile.id)
+                .order("id", { ascending: true })
+                .range(offset, offset + pageSize - 1);
+            if (error) throw error;
+            const ids = (data || []).map(letter => letter.id);
+            const states = await getLetterStates(profile, ids);
+            count += ids.filter(id => {
+                const state = states.get(id);
+                return !state?.read_at && !state?.is_deleted;
+            }).length;
+            if (ids.length < pageSize) break;
+        }
+        if ((await getCurrentProfile()).id !== expectedProfileId) {
+            throw new Error("Профиль изменился.");
+        }
+        return count;
+    }
+
+
     /* ===== ВХОДЯЩИЕ ПИСЬМА ===== */
 
     async function getInbox() {
@@ -578,6 +613,8 @@ const MailAPI = (() => {
         sendLetter,
 
         getInbox,
+
+        getUnreadCount,
 
         getSent,
 
