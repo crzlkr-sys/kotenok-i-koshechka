@@ -24,7 +24,7 @@
 
     <link
         rel="stylesheet"
-        href="../css/mail.css?v=9"
+        href="../css/mail.css?v=10"
     >
 
 </head>
@@ -96,17 +96,17 @@
 
     <!-- Работа с письмами -->
 
-    <script src="../js/mail-api.js?v=2"></script>
+    <script src="../js/mail-api.js?v=3"></script>
 
 
     <!-- Просмотр и чтение писем -->
 
-    <script src="../js/mail-reader.js?v=2"></script>
+    <script src="../js/mail-reader.js?v=3"></script>
 
 
     <!-- Основной интерфейс почты -->
 
-    <script src="../js/mail.js?v=4"></script>
+    <script src="../js/mail.js?v=5"></script>
 
 
     <!-- Защищённая авторизация -->
@@ -161,6 +161,7 @@
                 typeof MailAPI === "undefined" ||
                 typeof MailAPI.sendLetter !== "function" ||
                 typeof MailAPI.getInbox !== "function" ||
+                typeof MailAPI.getUnreadCount !== "function" ||
                 typeof MailAPI.getSent !== "function" ||
                 typeof MailAPI.getLetter !== "function" ||
                 typeof MailAPI.markAsRead !== "function"
