@@ -243,18 +243,19 @@ html {
 /* ===== СЧЁТЧИК НЕПРОЧИТАННЫХ ===== */
 
 .mail-badge {
-    position: absolute;
-    top: -5px;
-    right: 4px;
-    min-width: 20px;
-    height: 20px;
-    padding: 2px 5px;
+    flex: 0 0 auto;
+    min-width: 17px;
+    padding: 2px 4px;
     border-radius: 30px;
-    background: #ed6b9c;
-    color: white;
-    font-size: 12px;
-    line-height: 16px;
+    background: #f9d5e5;
+    color: #96385f;
+    font-size: 11px;
+    line-height: 1.2;
     text-align: center;
+}
+
+.mail-badge[hidden] {
+    display: none;
 }
 
 
@@ -1911,7 +1912,7 @@ html {
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
    Прочитанные и непрочитанные письма
-   Версия 9
+   Версия 10
    ========================================= */
 
 
