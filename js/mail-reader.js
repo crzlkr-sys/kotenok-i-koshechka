@@ -1,7 +1,7 @@
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
    Просмотр и чтение писем
-   Версия 2
+   Версия 3
    ========================================= */
 
 const MailReader = (() => {
@@ -702,6 +702,12 @@ const MailReader = (() => {
 
             const readAt =
                 await MailAPI.markAsRead(letter.id);
+
+            // Обновляем счётчик даже при переходе на другую вкладку.
+            if (container.isConnected &&
+                MailAuth.getProfile()?.id === profile.id) {
+                LittleMail.refreshUnreadCount();
+            }
 
             if (
                 !isCurrent(
