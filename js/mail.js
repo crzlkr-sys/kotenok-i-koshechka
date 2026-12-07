@@ -1,7 +1,7 @@
 /* =========================================
    НАША МАЛЕНЬКАЯ ПОЧТА
    Программный модуль
-   Версия 4
+   Версия 5
    ========================================= */
 
 const LittleMail = (() => {
@@ -47,6 +47,7 @@ const LittleMail = (() => {
     let photoFile = null;
     let isSending = false;
     let sessionVersion = 0;
+    let unreadRequestVersion = 0;
 
     let draft = createEmptyDraft();
 
@@ -199,6 +200,7 @@ const LittleMail = (() => {
         activeTab = "compose";
 
         render();
+        refreshUnreadCount();
     }
 
 
@@ -318,6 +320,34 @@ const LittleMail = (() => {
     }
 
 
+    /* ===== СЧЁТЧИК НЕПРОЧИТАННЫХ ===== */
+
+    async function refreshUnreadCount() {
+        const badge = root?.querySelector("#mail-unread-badge");
+        const profile = MailAuth.getProfile();
+        if (!badge || !profile) return;
+
+        const version = ++unreadRequestVersion;
+        const session = sessionVersion;
+        const isCurrent = () => badge.isConnected &&
+            version === unreadRequestVersion &&
+            session === sessionVersion &&
+            MailAuth.getProfile()?.id === profile.id;
+
+        try {
+            const count = await MailAPI.getUnreadCount(profile.id);
+            if (!isCurrent()) return;
+            badge.textContent = String(count);
+            badge.hidden = count === 0;
+            badge.setAttribute("aria-label", `Непрочитанных писем: ${count}`);
+        } catch (error) {
+            // Не показываем устаревшее число при ошибке загрузки.
+            if (isCurrent()) badge.hidden = true;
+            console.warn("Не удалось обновить счётчик писем.");
+        }
+    }
+
+
     /* ===== КНОПКИ НАВИГАЦИИ ===== */
 
     function tabButton(id, iconName, title) {
@@ -388,6 +418,7 @@ const LittleMail = (() => {
         hideNotice();
 
         renderTab();
+        if (tab === "inbox") refreshUnreadCount();
     }
 
 
@@ -1468,7 +1499,8 @@ const LittleMail = (() => {
     /* ===== ПУБЛИЧНЫЙ ИНТЕРФЕЙС ===== */
 
     return {
-        open
+        open,
+        refreshUnreadCount
     };
 
 })();
